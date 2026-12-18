@@ -34,32 +34,46 @@
   </header>
 
   <main>
-    <!-- HERO -->
+    <!-- HERO: Short Name Reveal -> Small Frame Expanding into Full Hero + Galaxy Hover Reveal -->
     <section class="hero" id="home">
-      <div class="hero-image" role="img" aria-label="Softly lit botanical flower photograph"></div>
-      <div class="hero-shade"></div>
-      <div class="hero-frame" aria-hidden="true"></div>
-
-      <div class="hero-copy">
-        <p class="eyebrow hero-eyebrow">A FIELD GUIDE FOR THE CURIOUS</p>
-        <h1 class="hero-title" aria-label="flowers">
-          <span>f</span><span>l</span><span>o</span><span>w</span><span>e</span><span>r</span><span>s</span>
-        </h1>
-        <p class="hero-intro">Every flower has a story.<br>Let's find out what you're looking at.</p>
-        <a class="round-link" href="#identify">
-          <span>Explore a flower</span>
-          <b>↓</b>
-        </a>
+      <!-- Stage 1: Short Name Reveal before frame expansion -->
+      <div class="hero-intro-splash" aria-hidden="true">
+        <span class="splash-eyebrow">BOTANICAL FIELD GUIDE</span>
+        <span class="splash-name">flowers<b>✳</b></span>
       </div>
 
-      <div class="hero-foot">
-        <span>01 / DISCOVER</span>
-        <span>GROW YOUR CURIOSITY</span>
+      <!-- Stage 2: Small Centered Frame that grows into full Hero Section -->
+      <div class="hero-expand-frame" id="heroExpandFrame">
+        <div class="hero-image" role="img" aria-label="Softly lit botanical flower photograph"></div>
+        <div class="hero-shade"></div>
+
+        <!-- Interactive Galaxy Hover Reveal Layer -->
+        <canvas class="hero-galaxy-canvas" id="heroGalaxyCanvas" aria-hidden="true"></canvas>
+
+        <div class="hero-frame" aria-hidden="true"></div>
+
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow">A FIELD GUIDE FOR THE CURIOUS</p>
+          <h1 class="hero-title" aria-label="flowers">
+            <span>f</span><span>l</span><span>o</span><span>w</span><span>e</span><span>r</span><span>s</span>
+          </h1>
+          <p class="hero-intro">Every flower has a story.<br><em>Let's find out what you're looking at.</em></p>
+          <a class="round-link" href="#identify">
+            <span>Explore a flower</span>
+            <b>↓</b>
+          </a>
+        </div>
+
+        <div class="hero-foot">
+          <span>01 / DISCOVER</span>
+          <span class="hero-galaxy-cue">HOVER TO REVEAL THE NIGHT SKY</span>
+          <span>GROW YOUR CURIOSITY</span>
+        </div>
+        <div class="hero-vertical">BOTANICAL DISCOVERY — EST. 2026</div>
       </div>
-      <div class="hero-vertical">BOTANICAL DISCOVERY — EST. 2026</div>
     </section>
 
-    <!-- EDITORIAL INTRO -->
+    <!-- EDITORIAL INTRO (Golden Ratio Typography & Spacing) -->
     <section class="intro section-wrap">
       <div class="intro-rule" aria-hidden="true">
         <span>SPECIMEN ARCHIVE</span>
@@ -69,6 +83,7 @@
       <div class="intro-grid">
         <h2>Look closer.<br><em>Know more.</em></h2>
         <div class="intro-copy">
+          <p class="intro-subhead">Every petal carries a quiet architecture of light, lineage, and form.</p>
           <p>Found a flower on your walk, in your garden, or somewhere unexpected? Give it a photograph. We'll help you discover its name and the details behind it.</p>
           <div class="intro-metrics" aria-hidden="true">
             <div><strong>10+</strong><span>Featured Specimens</span></div>
@@ -254,9 +269,217 @@
   <!-- Preserved original application script -->
   <script src="app.js"></script>
 
-  <!-- UI Enhancement Script: Open-Ring 3D 10-Flower Carousel + Botanical Info Modal + Magnetic Upload Button + Dark Theme Sync -->
+  <!-- UI Enhancement Script: Galaxy Hover Reveal + 3D Carousel + Modal + Magnetic Button + Dark Theme Sync -->
   <script>
     (() => {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* ---------- 0. HERO GALAXY HOVER REVEAL ---------- */
+      const heroSection = document.getElementById("home");
+      const galaxyCanvas = document.getElementById("heroGalaxyCanvas");
+
+      if (heroSection && galaxyCanvas) {
+        const ctx = galaxyCanvas.getContext("2d");
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+        let stars = [];
+        let nebulae = [];
+        let pointerActive = false;
+        let tarX = 0.5;
+        let tarY = 0.5;
+        let curX = 0.5;
+        let curY = 0.5;
+        let revealAlpha = 0;
+
+        // Sand, Terracotta, Cobalt & Starlight hues
+        const STAR_COLORS = [
+          [238, 224, 198], // Sand
+          [236, 132, 96],  // Terracotta
+          [130, 174, 255], // Cobalt
+          [255, 252, 245]  // Pure starlight
+        ];
+
+        function seedGalaxy() {
+          const area = Math.max(width * height, 1);
+          const starCount = Math.min(260, Math.max(110, Math.floor(area / 4800)));
+          stars = Array.from({ length: starCount }, () => {
+            const color = STAR_COLORS[Math.floor(Math.random() * STAR_COLORS.length)];
+            return {
+              x: Math.random() * width,
+              y: Math.random() * height,
+              r: Math.random() * 1.7 + 0.45,
+              phase: Math.random() * Math.PI * 2,
+              speed: Math.random() * 0.025 + 0.008,
+              vx: (Math.random() - 0.5) * 0.08,
+              vy: (Math.random() - 0.5) * 0.08,
+              color
+            };
+          });
+
+          nebulae = [
+            { rx: 0.28, ry: 0.36, rad: 0.38, col: "rgba(54, 108, 226, 0.44)" },  // Cobalt nebula
+            { rx: 0.68, ry: 0.44, rad: 0.36, col: "rgba(218, 102, 64, 0.34)" },  // Terracotta dust
+            { rx: 0.50, ry: 0.64, rad: 0.42, col: "rgba(232, 212, 176, 0.24)" }, // Sand glow
+            { rx: 0.80, ry: 0.24, rad: 0.30, col: "rgba(92, 138, 242, 0.32)" }   // Outer cobalt
+          ];
+        }
+
+        function resizeGalaxy() {
+          const rect = heroSection.getBoundingClientRect();
+          width = Math.max(rect.width, 1);
+          height = Math.max(rect.height, 1);
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          galaxyCanvas.width = Math.round(width * dpr);
+          galaxyCanvas.height = Math.round(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          seedGalaxy();
+        }
+
+        resizeGalaxy();
+        window.addEventListener("resize", resizeGalaxy, { passive: true });
+
+        heroSection.addEventListener("pointerenter", (e) => {
+          const rect = heroSection.getBoundingClientRect();
+          tarX = (e.clientX - rect.left) / rect.width;
+          tarY = (e.clientY - rect.top) / rect.height;
+          curX = tarX;
+          curY = tarY;
+          pointerActive = true;
+          heroSection.classList.add("galaxy-active");
+        });
+
+        heroSection.addEventListener("pointermove", (e) => {
+          const rect = heroSection.getBoundingClientRect();
+          tarX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+          tarY = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+          pointerActive = true;
+          heroSection.classList.add("galaxy-active");
+        });
+
+        heroSection.addEventListener("pointerleave", () => {
+          pointerActive = false;
+          heroSection.classList.remove("galaxy-active");
+        });
+
+        function renderGalaxy(time) {
+          curX += (tarX - curX) * 0.12;
+          curY += (tarY - curY) * 0.12;
+          revealAlpha += ((pointerActive ? 1 : 0) - revealAlpha) * 0.08;
+
+          const px = curX * width;
+          const py = curY * height;
+
+          galaxyCanvas.style.setProperty("--gx", `${px.toFixed(1)}px`);
+          galaxyCanvas.style.setProperty("--gy", `${py.toFixed(1)}px`);
+
+          if (revealAlpha > 0.008) {
+            ctx.clearRect(0, 0, width, height);
+
+            // Deep cosmic backdrop inside the spotlight
+            const spaceGrad = ctx.createRadialGradient(px, py, 12, px, py, 320);
+            spaceGrad.addColorStop(0, "rgba(10, 18, 42, 0.90)");
+            spaceGrad.addColorStop(0.55, "rgba(14, 22, 46, 0.78)");
+            spaceGrad.addColorStop(1, "rgba(10, 16, 30, 0)");
+            ctx.fillStyle = spaceGrad;
+            ctx.fillRect(0, 0, width, height);
+
+            // Drifting Cobalt / Terracotta / Sand Nebula Clouds
+            const shiftX = (curX - 0.5) * -36;
+            const shiftY = (curY - 0.5) * -28;
+            for (const n of nebulae) {
+              const nx = n.rx * width + shiftX;
+              const ny = n.ry * height + shiftY;
+              const nr = n.rad * Math.max(width, height) * 0.52;
+              const ng = ctx.createRadialGradient(nx, ny, 0, nx, ny, nr);
+              ng.addColorStop(0, n.col);
+              ng.addColorStop(1, "rgba(0, 0, 0, 0)");
+              ctx.fillStyle = ng;
+              ctx.beginPath();
+              ctx.arc(nx, ny, nr, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            // Soft cursor nebula halo
+            const cursorGlow = ctx.createRadialGradient(px, py, 0, px, py, 195);
+            cursorGlow.addColorStop(0, "rgba(130, 174, 255, 0.26)");
+            cursorGlow.addColorStop(0.45, "rgba(232, 130, 94, 0.16)");
+            cursorGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
+            ctx.fillStyle = cursorGlow;
+            ctx.beginPath();
+            ctx.arc(px, py, 195, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Nearby stars & delicate constellation threads
+            const nearStars = [];
+            for (const s of stars) {
+              if (!reducedMotion) {
+                s.x += s.vx;
+                s.y += s.vy;
+                if (s.x < 0) s.x = width;
+                if (s.x > width) s.x = 0;
+                if (s.y < 0) s.y = height;
+                if (s.y > height) s.y = 0;
+              }
+
+              const dx = s.x - px;
+              const dy = s.y - py;
+              const dist = Math.hypot(dx, dy);
+              if (dist > 310) continue;
+
+              const twinkle = 0.52 + 0.48 * Math.sin(time * s.speed * 0.08 + s.phase);
+              const edgeFade = Math.max(0, 1 - dist / 310);
+              const alpha = twinkle * edgeFade * revealAlpha;
+
+              if (dist < 175 && s.r > 1.05) {
+                nearStars.push({ x: s.x, y: s.y, edgeFade });
+              }
+
+              const [r, g, b] = s.color;
+              ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
+              ctx.beginPath();
+              ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+              ctx.fill();
+
+              // Crisp 4-point sparkle on brighter stars
+              if (s.r > 1.55 && alpha > 0.35) {
+                ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${(alpha * 0.55).toFixed(3)})`;
+                ctx.lineWidth = 0.7;
+                const arm = s.r * 3.4;
+                ctx.beginPath();
+                ctx.moveTo(s.x - arm, s.y);
+                ctx.lineTo(s.x + arm, s.y);
+                ctx.moveTo(s.x, s.y - arm);
+                ctx.lineTo(s.x, s.y + arm);
+                ctx.stroke();
+              }
+            }
+
+            // Subtle constellation lines between bright stars near pointer
+            ctx.lineWidth = 0.65;
+            for (let i = 0; i < nearStars.length; i++) {
+              for (let j = i + 1; j < nearStars.length; j++) {
+                const d = Math.hypot(nearStars[i].x - nearStars[j].x, nearStars[i].y - nearStars[j].y);
+                if (d < 88) {
+                  const lineAlpha = (1 - d / 88) * 0.28 * revealAlpha;
+                  ctx.strokeStyle = `rgba(232, 215, 186, ${lineAlpha.toFixed(3)})`;
+                  ctx.beginPath();
+                  ctx.moveTo(nearStars[i].x, nearStars[i].y);
+                  ctx.lineTo(nearStars[j].x, nearStars[j].y);
+                  ctx.stroke();
+                }
+              }
+            }
+          } else {
+            ctx.clearRect(0, 0, width, height);
+          }
+
+          requestAnimationFrame(renderGalaxy);
+        }
+        requestAnimationFrame(renderGalaxy);
+      }
+
+      /* ---------- 1. OPEN-RING CYLINDRICAL 3D 10-FLOWER CAROUSEL ---------- */
       const FLOWERS = [
         {
           name: "Garden Rose",
@@ -265,7 +488,7 @@
           origin: "Asia & Europe",
           season: "Spring – Autumn",
           symbol: "Devotion & Grace",
-          accent: "#c95b6d",
+          accent: "#c85a38",
           image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=750&q=84",
           description: "Prized for layered spiral petals and rich fragrance, roses span over 300 species and thousands of cultivars adapted to temperate gardens worldwide.",
           note: "Field note: Rose hips formed after blooming are packed with vitamin C and feed overwintering birds."
@@ -277,7 +500,7 @@
           origin: "North America",
           season: "Mid – Late Summer",
           symbol: "Warmth & Vitality",
-          accent: "#e2a238",
+          accent: "#d99d3b",
           image: "https://images.unsplash.com/photo-1470509037663-253afd7f0f51?auto=format&fit=crop&w=750&q=84",
           description: "A towering composite bloom whose golden head actually houses up to 2,000 tiny individual florets arranged in mathematical Fibonacci spirals.",
           note: "Field note: Young buds track the sun from east to west each day—a motion called heliotropism."
@@ -289,7 +512,7 @@
           origin: "Central Asia & Turkey",
           season: "Early – Late Spring",
           symbol: "Renewal & Elegance",
-          accent: "#d65d7a",
+          accent: "#d15f77",
           image: "https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=750&q=84",
           description: "Known for cup-shaped, velvety tepals in nearly every hue except pure blue, tulips emerge from bulbs that rely on winter chill to trigger flowering.",
           note: "Field note: Cut tulip stems continue growing and bending toward light even after being placed in a vase."
@@ -301,7 +524,7 @@
           origin: "Mediterranean Basin",
           season: "Early – Late Summer",
           symbol: "Serenity & Clarity",
-          accent: "#8372b2",
+          accent: "#4e67b8",
           image: "https://images.unsplash.com/photo-1499002238440-d264edd596ec?auto=format&fit=crop&w=750&q=84",
           description: "An aromatic evergreen subshrub producing slender spires of violet-blue flowers rich in essential oils that attract honeybees and bumblebees.",
           note: "Field note: Crushing a single flower calyx releases linalool, prized in botany and aromatherapy alike."
@@ -313,7 +536,7 @@
           origin: "East Asia",
           season: "Early Spring",
           symbol: "Fleeting Beauty",
-          accent: "#e6a4b4",
+          accent: "#dfa0ae",
           image: "https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=750&q=84",
           description: "Delicate five-petaled blush clusters that blanket ornamental cherry trees before the leaves emerge, blooming briefly for one to two weeks.",
           note: "Field note: Notice the small cleft notch at the tip of each petal—the signature mark of true sakura."
@@ -325,7 +548,7 @@
           origin: "Western North America",
           season: "Spring – Summer",
           symbol: "Golden Calm",
-          accent: "#e57d34",
+          accent: "#d66832",
           image: "https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&fit=crop&w=750&q=84",
           description: "Silky, flame-orange blooms rising above finely divided blue-green foliage. Thrives in sun-drenched meadows and arid coastal slopes.",
           note: "Field note: Its petals fold tightly shut at dusk and on overcast days to shield pollen from moisture."
@@ -337,7 +560,7 @@
           origin: "Central & Eastern Asia",
           season: "Late Spring",
           symbol: "Abundance & Honor",
-          accent: "#d17a90",
+          accent: "#cc7488",
           image: "https://images.unsplash.com/photo-1468327768560-75b778cbb551?auto=format&fit=crop&w=750&q=84",
           description: "Lush, cloud-like double blooms with sweet citrus-rose fragrance. Long-lived herbaceous perennials that can flourish in the same spot for decades.",
           note: "Field note: Ants often visit unopened peony buds for their sweet nectar while guarding them from pests."
@@ -349,7 +572,7 @@
           origin: "Western & Central Europe",
           season: "Spring – Autumn",
           symbol: "Innocence & Dawn",
-          accent: "#88a464",
+          accent: "#88a164",
           image: "https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=750&q=84",
           description: "Cheerful star-like flower heads combining crisp white ray florets with a sunlit yellow central disc, carpeting lawns and wildflower meadows.",
           note: "Field note: Its name comes from the Old English 'day’s eye', as the petals open each morning with sunrise."
@@ -361,7 +584,7 @@
           origin: "Mexico & Southwest US",
           season: "Summer – Autumn",
           symbol: "Harmony & Order",
-          accent: "#c9669a",
+          accent: "#c46292",
           image: "https://images.unsplash.com/photo-1444930694458-01babf71870c?auto=format&fit=crop&w=750&q=84",
           description: "Airy, saucer-shaped blooms hovering on slender stems above feathery fern-like foliage, swaying effortlessly in the lightest garden breeze.",
           note: "Field note: Named from the Greek 'kosmos' for the neat, balanced symmetry of its eight broad petals."
@@ -373,7 +596,7 @@
           origin: "Japan",
           season: "Summer – Autumn",
           symbol: "Gratitude & Depth",
-          accent: "#6d96c4",
+          accent: "#3c68b8",
           image: "https://images.unsplash.com/photo-1457089328109-e5d9bd499191?auto=format&fit=crop&w=750&q=84",
           description: "Voluminous globes of star-like sepals whose color naturally shifts like litmus paper—from vivid cobalt blue to rosy pink—based on soil pH.",
           note: "Field note: Acidic soil yields blue blooms by unlocking aluminum, while alkaline soil shifts petals pink."
@@ -385,19 +608,18 @@
           <defs>
             <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="${flower.accent}"/>
-              <stop offset="100%" stop-color="#1d3528"/>
+              <stop offset="100%" stop-color="#172c54"/>
             </linearGradient>
           </defs>
           <rect width="320" height="450" fill="url(#g)"/>
-          <circle cx="160" cy="185" r="76" fill="none" stroke="rgba(255,253,247,0.34)" stroke-width="1.5"/>
-          <text x="160" y="200" text-anchor="middle" fill="rgba(255,253,247,0.9)" font-size="48" font-family="Georgia,serif">✳</text>
+          <circle cx="160" cy="185" r="76" fill="none" stroke="rgba(232,215,186,0.38)" stroke-width="1.5"/>
+          <text x="160" y="200" text-anchor="middle" fill="#e8d7ba" font-size="48" font-family="Georgia,serif">✳</text>
           <text x="160" y="312" text-anchor="middle" fill="#fffdf7" font-size="22" font-family="Georgia,serif">${flower.name}</text>
-          <text x="160" y="340" text-anchor="middle" fill="rgba(255,253,247,0.75)" font-size="13" font-style="italic" font-family="Georgia,serif">${flower.latin}</text>
+          <text x="160" y="340" text-anchor="middle" fill="rgba(232,215,186,0.8)" font-size="13" font-style="italic" font-family="Georgia,serif">${flower.latin}</text>
         </svg>`;
         return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
       }
 
-      /* ---------- 1. OPEN-RING CYLINDRICAL 3D CAROUSEL ---------- */
       const ring = document.getElementById("flowerCarouselRing");
       const stage = document.getElementById("flowerCarouselStage");
       const prevBtn = document.getElementById("fcPrev");
@@ -432,7 +654,6 @@
         let dragStartAngle = 0;
         let activeModalIdx = 0;
         let lastFrontIdx = -1;
-        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
         FLOWERS.forEach((flower, idx) => {
           const item = document.createElement("button");
@@ -552,15 +773,14 @@
           for (let i = 0; i < count; i++) {
             const worldDeg = i * stepDeg + currentAngle;
             const rad = (worldDeg * Math.PI) / 180;
-            const depth = Math.cos(rad); // +1 front center, -1 back center
+            const depth = Math.cos(rad);
 
             if (depth > bestCos) {
               bestCos = depth;
               bestIdx = i;
             }
 
-            // Softly recess rear cards while keeping front & side cards vivid
-            const brightness = 0.78 + ((depth + 1) / 2) * 0.24; // 0.78 back -> 1.02 front
+            const brightness = 0.78 + ((depth + 1) / 2) * 0.24;
             const opacity = depth < -0.15 ? 0.78 + (depth + 1) * 0.2 : 1;
             cardEls[i].style.filter = `brightness(${brightness.toFixed(3)})`;
             cardEls[i].style.opacity = opacity.toFixed(3);
@@ -591,8 +811,7 @@
       const chooseBtn = document.getElementById("choosePhoto");
       const dropZone = document.getElementById("dropZone");
       const magneticInner = chooseBtn ? chooseBtn.querySelector(".magnetic-inner") : null;
-      const canUseMagnet = window.matchMedia("(pointer: fine)").matches &&
-        !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const canUseMagnet = window.matchMedia("(pointer: fine)").matches && !reducedMotion;
 
       if (chooseBtn && dropZone && canUseMagnet) {
         let curX = 0, curY = 0;
@@ -696,7 +915,7 @@
         const dark = isDarkActive();
         document.documentElement.classList.toggle("dark-mode", dark);
         if (themeMeta) {
-          themeMeta.setAttribute("content", dark ? "#0f1c16" : "#f5f1e6");
+          themeMeta.setAttribute("content", dark ? "#0f1726" : "#f5f1e6");
         }
         if (themeBtn) {
           themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
@@ -704,7 +923,7 @@
         }
 
         if (triggerRipple && inkLayer && dark !== lastDarkState) {
-          inkLayer.style.background = dark ? "#0f1c16" : "#f5f1e6";
+          inkLayer.style.background = dark ? "#0f1726" : "#f5f1e6";
           inkLayer.classList.remove("ink-pulse");
           void inkLayer.offsetWidth;
           inkLayer.classList.add("ink-pulse");
@@ -718,7 +937,6 @@
 
       syncThemeState(false);
 
-      // Watch for class/attribute theme changes triggered by app.js
       const themeObserver = new MutationObserver(() => syncThemeState(true));
       themeObserver.observe(document.body, { attributes: true, attributeFilter: ["class", "data-theme"] });
       themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
