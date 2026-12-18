@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1e8">
+  <meta name="description" content="Discover the flowers around you with AI-powered botanical identification.">
+  <title>flowers — a little closer to nature</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ink-transition" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="wordmark" href="#home" aria-label="flowers home">flowers<span>✳</span></a>
+    <div class="top-actions">
+      <button class="icon-button theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Toggle theme">
+        <span class="sun-icon">☼</span><span class="moon-icon">☾</span>
+      </button>
+      <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="siteMenu">
+        <span>MENU</span><span class="menu-lines"><i></i><i></i></span>
+      </button>
+    </div>
+    <nav class="menu-panel" id="siteMenu" aria-hidden="true">
+      <a href="#recent" data-menu-link>01 <span>Recent searches</span></a>
+      <a href="#identify" data-menu-link>02 <span>Identify with a photo</span></a>
+      <a href="#by-name" data-menu-link>03 <span>Search by flower name</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-image" role="img" aria-label="Softly lit botanical flower photograph"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-copy">
+        <p class="eyebrow hero-eyebrow">A FIELD GUIDE FOR THE CURIOUS</p>
+        <h1 class="hero-title" aria-label="flowers"><span>f</span><span>l</span><span>o</span><span>w</span><span>e</span><span>r</span><span>s</span></h1>
+        <p class="hero-intro">Every flower has a story.<br>Let's find out what you're looking at.</p>
+        <a class="round-link" href="#identify"><span>Explore a flower</span><b>↓</b></a>
+      </div>
+      <div class="hero-foot"><span>01 / DISCOVER</span><span>GROW YOUR CURIOSITY</span></div>
+      <div class="hero-vertical">BOTANICAL DISCOVERY — EST. 2026</div>
+    </section>
+
+    <section class="intro section-wrap">
+      <p class="eyebrow">A SMALL WINDOW INTO NATURE</p>
+      <div class="intro-grid">
+        <h2>Look closer.<br><em>Know more.</em></h2>
+        <p>Found a flower on your walk, in your garden, or somewhere unexpected? Give it a photograph. We'll help you discover its name and the details behind it.</p>
+      </div>
+    </section>
+
+    <section class="identify-section section-wrap" id="identify">
+      <div class="section-heading">
+        <div><p class="eyebrow">02 — PHOTO IDENTIFICATION</p><h2>What flower<br><em>is this?</em></h2></div>
+        <p class="section-note">A clear photo of the flower is a great place to start. For best results, keep one plant in focus and use natural light.</p>
+      </div>
+      <div class="upload-layout">
+        <div class="upload-card" id="dropZone">
+          <input type="file" id="flowerInput" accept="image/jpeg,image/png" hidden>
+          <div class="upload-empty" id="uploadEmpty">
+            <div class="upload-mark">✳</div>
+            <p class="upload-title">Bring a flower into focus.</p>
+            <p class="muted">Drop a photo here or choose one from your device.</p>
+            <button class="button button-dark" id="choosePhoto">Choose a photo <span>↗</span></button>
+            <p class="tiny-note">JPG, PNG or WEBP · up to 10 MB</p>
+          </div>
+          <div class="preview-wrap" id="previewWrap" hidden>
+            <img id="imagePreview" alt="Selected flower preview">
+            <button class="remove-image" id="removePhoto" aria-label="Remove selected photo">×</button>
+            <div class="preview-label">YOUR SPECIMEN</div>
+          </div>
+        </div>
+        <div class="identify-aside">
+          <p class="eyebrow">THE IDENTIFICATION</p>
+          <h3>One photo.<br><em>A new discovery.</em></h3>
+          <p class="muted">Our identification service compares your image with botanical reference data and returns likely matches with confidence scores.</p>
+          <button class="button button-green" id="identifyButton" disabled>Identify this flower <span>↗</span></button>
+          <p class="tiny-note" id="uploadStatus" role="status">Choose a photo to begin.</p>
+          <p class="privacy-note"><span>◎</span> Your photo is sent securely for identification and is not saved by this website.</p>
+        </div>
+      </div>
+      <div class="results" id="results" aria-live="polite" hidden>
+        <div class="results-head"><p class="eyebrow">YOUR DISCOVERY</p><span class="result-count" id="resultCount"></span></div>
+        <div id="resultsList"></div>
+      </div>
+    </section>
+
+    <section class="name-section" id="by-name">
+      <div class="name-inner section-wrap">
+        <p class="eyebrow">03 — KNOW THE NAME?</p>
+        <div class="name-grid">
+          <div><h2>Some names<br>stay with <em>you.</em></h2><p class="muted">Search a flower by its common or scientific name.</p></div>
+          <form class="name-search" id="nameSearchForm">
+            <label for="nameInput">FLOWER NAME</label>
+            <div class="search-line"><input id="nameInput" type="search" placeholder="e.g. Hibiscus, Rosa..." autocomplete="off" required><button aria-label="Search flowers" type="submit">↗</button></div>
+            <p class="tiny-note" id="nameStatus" role="status">Search results are provided by GBIF taxonomy data.</p>
+          </form>
+        </div>
+        <div class="name-results" id="nameResults" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="recent-section section-wrap" id="recent">
+      <div class="section-heading recent-heading"><div><p class="eyebrow">04 — YOUR FIELD NOTES</p><h2>Recently <em>seen.</em></h2></div><button class="text-button" id="clearRecent">Clear history ×</button></div>
+      <div class="recent-grid" id="recentGrid"><p class="muted empty-recent">Your discoveries will appear here.</p></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="wordmark footer-mark" href="#home">flowers<span>✳</span></a>
+    <p>Made for people who look a little closer.</p>
+    <span class="footer-credit">PLANT IDENTIFICATION POWERED BY PL@NTNET</span>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
