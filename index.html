@@ -8,11 +8,12 @@
   <title>flowers — a little closer to nature</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="ink-transition" aria-hidden="true"></div>
+
   <header class="topbar">
     <a class="wordmark" href="#home" aria-label="flowers home">flowers<span>✳</span></a>
     <div class="top-actions">
@@ -20,7 +21,8 @@
         <span class="sun-icon">☼</span><span class="moon-icon">☾</span>
       </button>
       <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="siteMenu">
-        <span>MENU</span><span class="menu-lines"><i></i><i></i></span>
+        <span>MENU</span>
+        <span class="menu-lines"><i></i><i></i></span>
       </button>
     </div>
     <nav class="menu-panel" id="siteMenu" aria-hidden="true">
@@ -31,71 +33,143 @@
   </header>
 
   <main>
+    <!-- HERO -->
     <section class="hero" id="home">
       <div class="hero-image" role="img" aria-label="Softly lit botanical flower photograph"></div>
       <div class="hero-shade"></div>
+      <div class="hero-frame" aria-hidden="true"></div>
+
       <div class="hero-copy">
         <p class="eyebrow hero-eyebrow">A FIELD GUIDE FOR THE CURIOUS</p>
-        <h1 class="hero-title" aria-label="flowers"><span>f</span><span>l</span><span>o</span><span>w</span><span>e</span><span>r</span><span>s</span></h1>
+        <h1 class="hero-title" aria-label="flowers">
+          <span>f</span><span>l</span><span>o</span><span>w</span><span>e</span><span>r</span><span>s</span>
+        </h1>
         <p class="hero-intro">Every flower has a story.<br>Let's find out what you're looking at.</p>
-        <a class="round-link" href="#identify"><span>Explore a flower</span><b>↓</b></a>
+        <a class="round-link" href="#identify">
+          <span>Explore a flower</span>
+          <b>↓</b>
+        </a>
       </div>
-      <div class="hero-foot"><span>01 / DISCOVER</span><span>GROW YOUR CURIOSITY</span></div>
+
+      <div class="hero-foot">
+        <span>01 / DISCOVER</span>
+        <span>GROW YOUR CURIOSITY</span>
+      </div>
       <div class="hero-vertical">BOTANICAL DISCOVERY — EST. 2026</div>
     </section>
 
+    <!-- EDITORIAL INTRO -->
     <section class="intro section-wrap">
+      <div class="intro-rule" aria-hidden="true">
+        <span>SPECIMEN ARCHIVE</span>
+        <span>NO. 01 — BOTANY</span>
+      </div>
       <p class="eyebrow">A SMALL WINDOW INTO NATURE</p>
       <div class="intro-grid">
         <h2>Look closer.<br><em>Know more.</em></h2>
-        <p>Found a flower on your walk, in your garden, or somewhere unexpected? Give it a photograph. We'll help you discover its name and the details behind it.</p>
+        <div class="intro-copy">
+          <p>Found a flower on your walk, in your garden, or somewhere unexpected? Give it a photograph. We'll help you discover its name and the details behind it.</p>
+          <div class="intro-metrics" aria-hidden="true">
+            <div><strong>10+</strong><span>Featured Specimens</span></div>
+            <div><strong>AI</strong><span>Botanical Matching</span></div>
+            <div><strong>GBIF</strong><span>Taxonomy Index</span></div>
+          </div>
+        </div>
       </div>
     </section>
 
+    <!-- PHOTO IDENTIFICATION + 3D FLOWER CAROUSEL + MAGNETIC UPLOAD BUTTON -->
     <section class="identify-section section-wrap" id="identify">
       <div class="section-heading">
-        <div><p class="eyebrow">02 — PHOTO IDENTIFICATION</p><h2>What flower<br><em>is this?</em></h2></div>
+        <div>
+          <p class="eyebrow">02 — PHOTO IDENTIFICATION</p>
+          <h2>What flower<br><em>is this?</em></h2>
+        </div>
         <p class="section-note">A clear photo of the flower is a great place to start. For best results, keep one plant in focus and use natural light.</p>
       </div>
+
       <div class="upload-layout">
+        <!-- Central Dropzone featuring the 3D 10-Flower Carousel & Magnetic Upload Button -->
         <div class="upload-card" id="dropZone">
           <input type="file" id="flowerInput" accept="image/jpeg,image/png" hidden>
+
           <div class="upload-empty" id="uploadEmpty">
-            <div class="upload-mark">✳</div>
-            <p class="upload-title">Bring a flower into focus.</p>
-            <p class="muted">Drop a photo here or choose one from your device.</p>
-            <button class="button button-dark" id="choosePhoto">Choose a photo <span>↗</span></button>
-            <p class="tiny-note">JPG, PNG or WEBP · up to 10 MB</p>
+            <div class="upload-header-meta">
+              <span class="upload-mark" aria-hidden="true">✳</span>
+              <p class="upload-title">Bring a flower into focus.</p>
+              <p class="muted">Explore the 10 orbiting specimens below — click any flower for botanical notes, or drop your own photo here.</p>
+            </div>
+
+            <!-- 3D 10-Flower Carousel in the center of the upload stage -->
+            <div class="fc-stage" id="flowerCarouselStage" aria-label="3D interactive gallery of 10 flowers">
+              <div class="fc-glow" aria-hidden="true"></div>
+              <div class="fc-viewport" id="flowerCarouselViewport">
+                <div class="fc-ring" id="flowerCarouselRing" role="list"></div>
+              </div>
+              <div class="fc-controls">
+                <button type="button" class="fc-nav-btn" id="fcPrev" aria-label="Rotate carousel left">←</button>
+                <span class="fc-hint">DRAG TO SPIN · CLICK A FLOWER FOR INFO</span>
+                <button type="button" class="fc-nav-btn" id="fcNext" aria-label="Rotate carousel right">→</button>
+              </div>
+            </div>
+
+            <!-- Magnetic Upload Button Zone -->
+            <div class="magnetic-zone" id="magneticZone">
+              <button class="button button-dark magnetic-btn" id="choosePhoto" type="button">
+                <span class="magnetic-inner">Choose a photo <span>↗</span></span>
+              </button>
+              <p class="tiny-note">JPG, PNG or WEBP · up to 10 MB · Drag &amp; drop anywhere in this frame</p>
+            </div>
           </div>
+
           <div class="preview-wrap" id="previewWrap" hidden>
             <img id="imagePreview" alt="Selected flower preview">
-            <button class="remove-image" id="removePhoto" aria-label="Remove selected photo">×</button>
+            <button class="remove-image" id="removePhoto" aria-label="Remove selected photo" type="button">×</button>
             <div class="preview-label">YOUR SPECIMEN</div>
           </div>
         </div>
+
+        <!-- Identification Action Panel -->
         <div class="identify-aside">
-          <p class="eyebrow">THE IDENTIFICATION</p>
-          <h3>One photo.<br><em>A new discovery.</em></h3>
-          <p class="muted">Our identification service compares your image with botanical reference data and returns likely matches with confidence scores.</p>
-          <button class="button button-green" id="identifyButton" disabled>Identify this flower <span>↗</span></button>
-          <p class="tiny-note" id="uploadStatus" role="status">Choose a photo to begin.</p>
-          <p class="privacy-note"><span>◎</span> Your photo is sent securely for identification and is not saved by this website.</p>
+          <div class="aside-copy">
+            <p class="eyebrow">THE IDENTIFICATION</p>
+            <h3>One photo.<br><em>A new discovery.</em></h3>
+            <p class="muted">Our identification service compares your image with botanical reference data and returns likely matches with confidence scores.</p>
+          </div>
+          <div class="aside-controls">
+            <button class="button button-green" id="identifyButton" disabled>
+              Identify this flower <span>↗</span>
+            </button>
+            <p class="tiny-note" id="uploadStatus" role="status">Choose a photo to begin.</p>
+            <p class="privacy-note"><span>◎</span> Your photo is sent securely for identification and is not saved by this website.</p>
+          </div>
         </div>
       </div>
+
       <div class="results" id="results" aria-live="polite" hidden>
-        <div class="results-head"><p class="eyebrow">YOUR DISCOVERY</p><span class="result-count" id="resultCount"></span></div>
+        <div class="results-head">
+          <p class="eyebrow">YOUR DISCOVERY</p>
+          <span class="result-count" id="resultCount"></span>
+        </div>
         <div id="resultsList"></div>
       </div>
     </section>
 
+    <!-- SEARCH BY NAME -->
     <section class="name-section" id="by-name">
       <div class="name-inner section-wrap">
         <p class="eyebrow">03 — KNOW THE NAME?</p>
         <div class="name-grid">
-          <div><h2>Some names<br>stay with <em>you.</em></h2><p class="muted">Search a flower by its common or scientific name.</p></div>
+          <div>
+            <h2>Some names<br>stay with <em>you.</em></h2>
+            <p class="muted">Search a flower by its common or scientific name to inspect its taxonomy and lineage.</p>
+          </div>
           <form class="name-search" id="nameSearchForm">
             <label for="nameInput">FLOWER NAME</label>
-            <div class="search-line"><input id="nameInput" type="search" placeholder="e.g. Hibiscus, Rosa..." autocomplete="off" required><button aria-label="Search flowers" type="submit">↗</button></div>
+            <div class="search-line">
+              <input id="nameInput" type="search" placeholder="e.g. Hibiscus, Rosa..." autocomplete="off" required>
+              <button aria-label="Search flowers" type="submit">↗</button>
+            </div>
             <p class="tiny-note" id="nameStatus" role="status">Search results are provided by GBIF taxonomy data.</p>
           </form>
         </div>
@@ -103,9 +177,18 @@
       </div>
     </section>
 
+    <!-- RECENT FIELD NOTES -->
     <section class="recent-section section-wrap" id="recent">
-      <div class="section-heading recent-heading"><div><p class="eyebrow">04 — YOUR FIELD NOTES</p><h2>Recently <em>seen.</em></h2></div><button class="text-button" id="clearRecent">Clear history ×</button></div>
-      <div class="recent-grid" id="recentGrid"><p class="muted empty-recent">Your discoveries will appear here.</p></div>
+      <div class="section-heading recent-heading">
+        <div>
+          <p class="eyebrow">04 — YOUR FIELD NOTES</p>
+          <h2>Recently <em>seen.</em></h2>
+        </div>
+        <button class="text-button" id="clearRecent" type="button">Clear history ×</button>
+      </div>
+      <div class="recent-grid" id="recentGrid">
+        <p class="muted empty-recent">Your discoveries will appear here.</p>
+      </div>
     </section>
   </main>
 
@@ -114,6 +197,420 @@
     <p>Made for people who look a little closer.</p>
     <span class="footer-credit">PLANT IDENTIFICATION POWERED BY PL@NTNET</span>
   </footer>
+
+  <!-- Botanical Specimen Info Modal for 3D Carousel Cards -->
+  <div class="fc-modal-backdrop" id="fcModal" role="dialog" aria-modal="true" aria-labelledby="fcModalTitle" hidden>
+    <div class="fc-modal-card">
+      <button type="button" class="fc-modal-close" id="fcModalClose" aria-label="Close flower details">×</button>
+      <div class="fc-modal-media">
+        <img id="fcModalImg" src="" alt="">
+        <span class="fc-modal-index" id="fcModalIndex">01 / 10</span>
+      </div>
+      <div class="fc-modal-body">
+        <p class="eyebrow fc-modal-eyebrow" id="fcModalFamily"></p>
+        <h3 class="fc-modal-title" id="fcModalTitle"></h3>
+        <p class="fc-modal-latin" id="fcModalLatin"></p>
+        <p class="fc-modal-desc" id="fcModalDesc"></p>
+        <div class="fc-modal-meta">
+          <div class="fc-meta-pill"><span>ORIGIN</span><strong id="fcModalOrigin"></strong></div>
+          <div class="fc-meta-pill"><span>BLOOM</span><strong id="fcModalSeason"></strong></div>
+          <div class="fc-meta-pill"><span>SYMBOLISM</span><strong id="fcModalSymbol"></strong></div>
+        </div>
+        <p class="fc-modal-note" id="fcModalNote"></p>
+        <div class="fc-modal-nav">
+          <button type="button" class="fc-modal-step" id="fcModalPrev">← Previous</button>
+          <button type="button" class="fc-modal-step" id="fcModalNext">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Preserved original application script -->
   <script src="app.js"></script>
+
+  <!-- UI Enhancement Script: 10-Flower 3D Carousel + Botanical Info Modal + Magnetic Upload Button -->
+  <script>
+    (() => {
+      const FLOWERS = [
+        {
+          name: "Garden Rose",
+          latin: "Rosa × hybrida",
+          family: "ROSACEAE",
+          origin: "Asia & Europe",
+          season: "Spring – Autumn",
+          symbol: "Devotion & Grace",
+          accent: "#8f3443",
+          image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80",
+          description: "Prized for layered spiral petals and rich fragrance, roses span over 300 species and thousands of cultivars adapted to temperate gardens worldwide.",
+          note: "Field note: Rose hips formed after blooming are packed with vitamin C and feed overwintering birds."
+        },
+        {
+          name: "Sunflower",
+          latin: "Helianthus annuus",
+          family: "ASTERACEAE",
+          origin: "North America",
+          season: "Mid – Late Summer",
+          symbol: "Warmth & Vitality",
+          accent: "#c58b25",
+          image: "https://images.unsplash.com/photo-1470509037663-253afd7f0f51?auto=format&fit=crop&w=700&q=80",
+          description: "A towering composite bloom whose golden head actually houses up to 2,000 tiny individual florets arranged in mathematical Fibonacci spirals.",
+          note: "Field note: Young buds track the sun from east to west each day—a motion called heliotropism."
+        },
+        {
+          name: "Dutch Tulip",
+          latin: "Tulipa gesneriana",
+          family: "LILIACEAE",
+          origin: "Central Asia & Turkey",
+          season: "Early – Late Spring",
+          symbol: "Renewal & Elegance",
+          accent: "#c44d69",
+          image: "https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=700&q=80",
+          description: "Known for cup-shaped, velvety tepals in nearly every hue except pure blue, tulips emerge from bulbs that rely on winter chill to trigger flowering.",
+          note: "Field note: Cut tulip stems continue growing and bending toward light even after being placed in a vase."
+        },
+        {
+          name: "English Lavender",
+          latin: "Lavandula angustifolia",
+          family: "LAMIACEAE",
+          origin: "Mediterranean Basin",
+          season: "Early – Late Summer",
+          symbol: "Serenity & Clarity",
+          accent: "#6e5c94",
+          image: "https://images.unsplash.com/photo-1499002238440-d264edd596ec?auto=format&fit=crop&w=700&q=80",
+          description: "An aromatic evergreen subshrub producing slender spires of violet-blue flowers rich in essential oils that attract honeybees and bumblebees.",
+          note: "Field note: Crushing a single flower calyx releases linalool, prized in botany and aromatherapy alike."
+        },
+        {
+          name: "Cherry Blossom",
+          latin: "Prunus serrulata",
+          family: "ROSACEAE",
+          origin: "East Asia",
+          season: "Early Spring",
+          symbol: "Fleeting Beauty",
+          accent: "#d68fa1",
+          image: "https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=700&q=80",
+          description: "Delicate five-petaled blush clusters that blanket ornamental cherry trees before the leaves emerge, blooming briefly for one to two weeks.",
+          note: "Field note: Notice the small cleft notch at the tip of each petal—the signature mark of true sakura."
+        },
+        {
+          name: "California Poppy",
+          latin: "Eschscholzia californica",
+          family: "PAPAVERACEAE",
+          origin: "Western North America",
+          season: "Spring – Summer",
+          symbol: "Golden Calm",
+          accent: "#d46a24",
+          image: "https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&fit=crop&w=700&q=80",
+          description: "Silky, flame-orange blooms rising above finely divided blue-green foliage. Thrives in sun-drenched meadows and arid coastal slopes.",
+          note: "Field note: Its petals fold tightly shut at dusk and on overcast days to shield pollen from moisture."
+        },
+        {
+          name: "Garden Peony",
+          latin: "Paeonia lactiflora",
+          family: "PAEONIACEAE",
+          origin: "Central & Eastern Asia",
+          season: "Late Spring",
+          symbol: "Abundance & Honor",
+          accent: "#be667c",
+          image: "https://images.unsplash.com/photo-1468327768560-75b778cbb551?auto=format&fit=crop&w=700&q=80",
+          description: "Lush, cloud-like double blooms with sweet citrus-rose fragrance. Long-lived herbaceous perennials that can flourish in the same spot for decades.",
+          note: "Field note: Ants often visit unopened peony buds for their sweet nectar while guarding them from pests."
+        },
+        {
+          name: "Common Daisy",
+          latin: "Bellis perennis",
+          family: "ASTERACEAE",
+          origin: "Western & Central Europe",
+          season: "Spring – Autumn",
+          symbol: "Innocence & Dawn",
+          accent: "#7b9358",
+          image: "https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=700&q=80",
+          description: "Cheerful star-like flower heads combining crisp white ray florets with a sunlit yellow central disc, carpeting lawns and wildflower meadows.",
+          note: "Field note: Its name comes from the Old English 'day’s eye', as the petals open each morning with sunrise."
+        },
+        {
+          name: "Mexican Cosmos",
+          latin: "Cosmos bipinnatus",
+          family: "ASTERACEAE",
+          origin: "Mexico & Southwest US",
+          season: "Summer – Autumn",
+          symbol: "Harmony & Order",
+          accent: "#b55284",
+          image: "https://images.unsplash.com/photo-1444930694458-01babf71870c?auto=format&fit=crop&w=700&q=80",
+          description: "Airy, saucer-shaped blooms hovering on slender stems above feathery fern-like foliage, swaying effortlessly in the lightest garden breeze.",
+          note: "Field note: Named from the Greek 'kosmos' for the neat, balanced symmetry of its eight broad petals."
+        },
+        {
+          name: "Bigleaf Hydrangea",
+          latin: "Hydrangea macrophylla",
+          family: "HYDRANGEACEAE",
+          origin: "Japan",
+          season: "Summer – Autumn",
+          symbol: "Gratitude & Depth",
+          accent: "#5a7ea6",
+          image: "https://images.unsplash.com/photo-1457089328109-e5d9bd499191?auto=format&fit=crop&w=700&q=80",
+          description: "Voluminous globes of star-like sepals whose color naturally shifts like litmus paper—from vivid cobalt blue to rosy pink—based on soil pH.",
+          note: "Field note: Acidic soil yields blue blooms by unlocking aluminum, while alkaline soil shifts petals pink."
+        }
+      ];
+
+      function makeFallbackSVG(flower) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 420">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${flower.accent}"/>
+              <stop offset="100%" stop-color="#1d3528"/>
+            </linearGradient>
+          </defs>
+          <rect width="320" height="420" fill="url(#g)"/>
+          <circle cx="160" cy="175" r="78" fill="none" stroke="rgba(255,253,247,0.3)" stroke-width="1.5"/>
+          <text x="160" y="190" text-anchor="middle" fill="rgba(255,253,247,0.85)" font-size="48" font-family="Georgia,serif">✳</text>
+          <text x="160" y="295" text-anchor="middle" fill="#fffdf7" font-size="22" font-family="Georgia,serif">${flower.name}</text>
+          <text x="160" y="322" text-anchor="middle" fill="rgba(255,253,247,0.72)" font-size="13" font-style="italic" font-family="Georgia,serif">${flower.latin}</text>
+        </svg>`;
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+      }
+
+      /* ---------- 1. 3D 10-FLOWER CAROUSEL & SPECIMEN MODAL ---------- */
+      const ring = document.getElementById("flowerCarouselRing");
+      const stage = document.getElementById("flowerCarouselStage");
+      const prevBtn = document.getElementById("fcPrev");
+      const nextBtn = document.getElementById("fcNext");
+
+      const modal = document.getElementById("fcModal");
+      const modalClose = document.getElementById("fcModalClose");
+      const modalImg = document.getElementById("fcModalImg");
+      const modalIndex = document.getElementById("fcModalIndex");
+      const modalFamily = document.getElementById("fcModalFamily");
+      const modalTitle = document.getElementById("fcModalTitle");
+      const modalLatin = document.getElementById("fcModalLatin");
+      const modalDesc = document.getElementById("fcModalDesc");
+      const modalOrigin = document.getElementById("fcModalOrigin");
+      const modalSeason = document.getElementById("fcModalSeason");
+      const modalSymbol = document.getElementById("fcModalSymbol");
+      const modalNote = document.getElementById("fcModalNote");
+      const modalPrev = document.getElementById("fcModalPrev");
+      const modalNext = document.getElementById("fcModalNext");
+
+      if (ring && stage) {
+        const count = FLOWERS.length;
+        const stepDeg = 360 / count;
+        let currentAngle = 0;
+        let targetAngle = 0;
+        let isHovering = false;
+        let isDragging = false;
+        let dragMoved = false;
+        let startX = 0;
+        let dragStartAngle = 0;
+        let activeModalIdx = 0;
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        FLOWERS.forEach((flower, idx) => {
+          const item = document.createElement("button");
+          item.type = "button";
+          item.className = "fc-card";
+          item.setAttribute("role", "listitem");
+          item.setAttribute("aria-label", `Inspect ${flower.name} (${flower.latin})`);
+          item.style.setProperty("--card-angle", `${idx * stepDeg}deg`);
+
+          const img = document.createElement("img");
+          img.src = flower.image;
+          img.alt = flower.name;
+          img.loading = "lazy";
+          img.decoding = "async";
+          img.draggable = false;
+          img.addEventListener("error", () => {
+            img.src = makeFallbackSVG(flower);
+          }, { once: true });
+
+          const badge = document.createElement("span");
+          badge.className = "fc-card-num";
+          badge.textContent = String(idx + 1).padStart(2, "0");
+
+          const caption = document.createElement("div");
+          caption.className = "fc-card-caption";
+          caption.innerHTML = `<strong>${flower.name}</strong><span>${flower.latin}</span>`;
+
+          item.append(img, badge, caption);
+
+          item.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (dragMoved) return;
+            openModal(idx);
+          });
+
+          ring.appendChild(item);
+        });
+
+        function openModal(idx) {
+          activeModalIdx = (idx + count) % count;
+          const f = FLOWERS[activeModalIdx];
+          modalImg.src = f.image;
+          modalImg.alt = f.name;
+          modalImg.onerror = () => { modalImg.src = makeFallbackSVG(f); };
+          modalIndex.textContent = `${String(activeModalIdx + 1).padStart(2, "0")} / ${count}`;
+          modalFamily.textContent = `FAMILY · ${f.family}`;
+          modalTitle.textContent = f.name;
+          modalLatin.textContent = f.latin;
+          modalDesc.textContent = f.description;
+          modalOrigin.textContent = f.origin;
+          modalSeason.textContent = f.season;
+          modalSymbol.textContent = f.symbol;
+          modalNote.textContent = f.note;
+          modal.hidden = false;
+          document.body.style.overflow = "hidden";
+          modalClose.focus();
+        }
+
+        function closeModal() {
+          modal.hidden = true;
+          document.body.style.overflow = "";
+        }
+
+        modalClose.addEventListener("click", (e) => { e.stopPropagation(); closeModal(); });
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) closeModal();
+        });
+        modalPrev.addEventListener("click", () => openModal(activeModalIdx - 1));
+        modalNext.addEventListener("click", () => openModal(activeModalIdx + 1));
+
+        document.addEventListener("keydown", (e) => {
+          if (modal.hidden) return;
+          if (e.key === "Escape") closeModal();
+          if (e.key === "ArrowLeft") openModal(activeModalIdx - 1);
+          if (e.key === "ArrowRight") openModal(activeModalIdx + 1);
+        });
+
+        prevBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          targetAngle += stepDeg;
+        });
+
+        nextBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          targetAngle -= stepDeg;
+        });
+
+        stage.addEventListener("mouseenter", () => { isHovering = true; });
+        stage.addEventListener("mouseleave", () => { isHovering = false; });
+
+        stage.addEventListener("pointerdown", (e) => {
+          if (e.target.closest(".fc-nav-btn")) return;
+          isDragging = true;
+          dragMoved = false;
+          startX = e.clientX;
+          dragStartAngle = targetAngle;
+        });
+
+        window.addEventListener("pointermove", (e) => {
+          if (!isDragging) return;
+          const dx = e.clientX - startX;
+          if (Math.abs(dx) > 6) dragMoved = true;
+          targetAngle = dragStartAngle + dx * 0.28;
+        });
+
+        window.addEventListener("pointerup", () => {
+          if (!isDragging) return;
+          isDragging = false;
+          setTimeout(() => { dragMoved = false; }, 40);
+        });
+
+        stage.addEventListener("click", (e) => {
+          e.stopPropagation();
+        });
+
+        function animateCarousel() {
+          if (!reducedMotion && !isHovering && !isDragging && modal.hidden) {
+            targetAngle -= 0.11;
+          }
+          currentAngle += (targetAngle - currentAngle) * 0.085;
+          ring.style.transform = `rotateY(${currentAngle.toFixed(3)}deg)`;
+          requestAnimationFrame(animateCarousel);
+        }
+        requestAnimationFrame(animateCarousel);
+      }
+
+      /* ---------- 2. MAGNETIC UPLOAD BUTTON (#choosePhoto) ---------- */
+      const chooseBtn = document.getElementById("choosePhoto");
+      const dropZone = document.getElementById("dropZone");
+      const magneticInner = chooseBtn ? chooseBtn.querySelector(".magnetic-inner") : null;
+      const canUseMagnet = window.matchMedia("(pointer: fine)").matches &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (chooseBtn && dropZone && canUseMagnet) {
+        let curX = 0, curY = 0;
+        let tarX = 0, tarY = 0;
+        let inX = 0, inY = 0;
+        let tarInX = 0, tarInY = 0;
+        const RADIUS = 210;
+        const MAX_SHIFT_X = 46;
+        const MAX_SHIFT_Y = 30;
+
+        dropZone.addEventListener("pointermove", (e) => {
+          const rect = chooseBtn.getBoundingClientRect();
+          if (rect.width === 0 || rect.height === 0) return;
+
+          // Compensate for current translation so center stays stable
+          const centerX = rect.left + rect.width / 2 - curX;
+          const centerY = rect.top + rect.height / 2 - curY;
+          const dx = e.clientX - centerX;
+          const dy = e.clientY - centerY;
+          const dist = Math.hypot(dx, dy);
+
+          if (dist < RADIUS) {
+            const pull = Math.pow(1 - dist / RADIUS, 0.55);
+            tarX = Math.max(-MAX_SHIFT_X, Math.min(MAX_SHIFT_X, dx * 0.42 * (0.45 + pull)));
+            tarY = Math.max(-MAX_SHIFT_Y, Math.min(MAX_SHIFT_Y, dy * 0.42 * (0.45 + pull)));
+            tarInX = tarX * 0.28;
+            tarInY = tarY * 0.28;
+
+            const relX = ((e.clientX - rect.left) / rect.width) * 100;
+            const relY = ((e.clientY - rect.top) / rect.height) * 100;
+            chooseBtn.style.setProperty("--mx", `${relX.toFixed(1)}%`);
+            chooseBtn.style.setProperty("--my", `${relY.toFixed(1)}%`);
+            chooseBtn.classList.add("is-magnetized");
+          } else {
+            tarX = 0;
+            tarY = 0;
+            tarInX = 0;
+            tarInY = 0;
+            chooseBtn.classList.remove("is-magnetized");
+          }
+        });
+
+        dropZone.addEventListener("pointerleave", () => {
+          tarX = 0;
+          tarY = 0;
+          tarInX = 0;
+          tarInY = 0;
+          chooseBtn.classList.remove("is-magnetized");
+        });
+
+        function animateMagnet() {
+          curX += (tarX - curX) * 0.14;
+          curY += (tarY - curY) * 0.14;
+          inX += (tarInX - inX) * 0.18;
+          inY += (tarInY - inY) * 0.18;
+
+          if (Math.abs(curX) > 0.05 || Math.abs(curY) > 0.05) {
+            chooseBtn.style.transform = `translate3d(${curX.toFixed(2)}px, ${curY.toFixed(2)}px, 0)`;
+          } else {
+            chooseBtn.style.transform = "";
+          }
+
+          if (magneticInner) {
+            if (Math.abs(inX) > 0.05 || Math.abs(inY) > 0.05) {
+              magneticInner.style.transform = `translate3d(${inX.toFixed(2)}px, ${inY.toFixed(2)}px, 0)`;
+            } else {
+              magneticInner.style.transform = "";
+            }
+          }
+
+          requestAnimationFrame(animateMagnet);
+        }
+        requestAnimationFrame(animateMagnet);
+      }
+    })();
+  </script>
 </body>
 </html>
