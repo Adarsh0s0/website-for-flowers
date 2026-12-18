@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f1e8">
+  <meta name="theme-color" content="#f5f1e6">
   <meta name="description" content="Discover the flowers around you with AI-powered botanical identification.">
   <title>flowers — a little closer to nature</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,13 +14,14 @@
 <body>
   <div class="ink-transition" aria-hidden="true"></div>
 
-  <header class="topbar">
+  <header class="topbar" id="topbar">
     <a class="wordmark" href="#home" aria-label="flowers home">flowers<span>✳</span></a>
     <div class="top-actions">
-      <button class="icon-button theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Toggle theme">
-        <span class="sun-icon">☼</span><span class="moon-icon">☾</span>
+      <button class="icon-button theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Toggle theme">
+        <span class="sun-icon" aria-hidden="true">☼</span>
+        <span class="moon-icon" aria-hidden="true">☾</span>
       </button>
-      <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="siteMenu">
+      <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="siteMenu">
         <span>MENU</span>
         <span class="menu-lines"><i></i><i></i></span>
       </button>
@@ -78,7 +79,7 @@
       </div>
     </section>
 
-    <!-- PHOTO IDENTIFICATION + 3D FLOWER CAROUSEL + MAGNETIC UPLOAD BUTTON -->
+    <!-- PHOTO IDENTIFICATION + CYLINDRICAL 3D FLOWER CAROUSEL + MAGNETIC UPLOAD BUTTON -->
     <section class="identify-section section-wrap" id="identify">
       <div class="section-heading">
         <div>
@@ -89,28 +90,53 @@
       </div>
 
       <div class="upload-layout">
-        <!-- Central Dropzone featuring the 3D 10-Flower Carousel & Magnetic Upload Button -->
+        <!-- Central Dropzone featuring the Cylindrical 3D 10-Flower Carousel & Magnetic Upload Button -->
         <div class="upload-card" id="dropZone">
           <input type="file" id="flowerInput" accept="image/jpeg,image/png" hidden>
+
+          <!-- Ambient Aurora Backdrop & Floating Minimal Corner Accents -->
+          <div class="upload-aurora" aria-hidden="true"></div>
+          <div class="fc-deco fc-deco-tl" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <path d="M24 6v36M6 24h36M11 11l26 26M37 11L11 37"/>
+            </svg>
+          </div>
+          <div class="fc-deco fc-deco-tr" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M20 4c2 9 7 14 16 16-9 2-14 7-16 16-2-9-7-14-16-16 9-2 14-7 16-16z"/>
+            </svg>
+          </div>
+          <div class="fc-deco fc-deco-bl" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="18" cy="18" r="10"/>
+              <circle cx="18" cy="18" r="3" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="fc-deco fc-deco-br" aria-hidden="true">
+            <svg viewBox="0 0 56 44" width="44" height="34" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M18 4c1.5 6.5 5 10 11.5 11.5C23 17 19.5 20.5 18 27c-1.5-6.5-5-10-11.5-11.5C13 14 16.5 10.5 18 4z"/>
+              <path d="M40 16c1 4.5 3.5 7 8 8-4.5 1-7 3.5-8 8-1-4.5-3.5-7-8-8 4.5-1 7-3.5 8-8z"/>
+            </svg>
+          </div>
 
           <div class="upload-empty" id="uploadEmpty">
             <div class="upload-header-meta">
               <span class="upload-mark" aria-hidden="true">✳</span>
               <p class="upload-title">Bring a flower into focus.</p>
-              <p class="muted">Explore the 10 orbiting specimens below — click any flower for botanical notes, or drop your own photo here.</p>
+              <p class="muted">Click any flower in the 3D gallery for quick botanical notes, or drop your own photo anywhere here.</p>
             </div>
 
-            <!-- 3D 10-Flower Carousel in the center of the upload stage -->
-            <div class="fc-stage" id="flowerCarouselStage" aria-label="3D interactive gallery of 10 flowers">
-              <div class="fc-glow" aria-hidden="true"></div>
+            <!-- Open-Ring 3D 10-Flower Carousel -->
+            <div class="fc-stage" id="flowerCarouselStage" aria-label="3D interactive carousel of 10 flowers">
               <div class="fc-viewport" id="flowerCarouselViewport">
                 <div class="fc-ring" id="flowerCarouselRing" role="list"></div>
               </div>
               <div class="fc-controls">
                 <button type="button" class="fc-nav-btn" id="fcPrev" aria-label="Rotate carousel left">←</button>
-                <span class="fc-hint">DRAG TO SPIN · CLICK A FLOWER FOR INFO</span>
+                <span class="fc-active-name" id="fcActiveName">Garden Rose</span>
                 <button type="button" class="fc-nav-btn" id="fcNext" aria-label="Rotate carousel right">→</button>
               </div>
+              <p class="fc-hint">DRAG TO SPIN · CLICK ANY FLOWER FOR DETAILS</p>
             </div>
 
             <!-- Magnetic Upload Button Zone -->
@@ -228,7 +254,7 @@
   <!-- Preserved original application script -->
   <script src="app.js"></script>
 
-  <!-- UI Enhancement Script: 10-Flower 3D Carousel + Botanical Info Modal + Magnetic Upload Button -->
+  <!-- UI Enhancement Script: Open-Ring 3D 10-Flower Carousel + Botanical Info Modal + Magnetic Upload Button + Dark Theme Sync -->
   <script>
     (() => {
       const FLOWERS = [
@@ -239,8 +265,8 @@
           origin: "Asia & Europe",
           season: "Spring – Autumn",
           symbol: "Devotion & Grace",
-          accent: "#8f3443",
-          image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80",
+          accent: "#c95b6d",
+          image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=750&q=84",
           description: "Prized for layered spiral petals and rich fragrance, roses span over 300 species and thousands of cultivars adapted to temperate gardens worldwide.",
           note: "Field note: Rose hips formed after blooming are packed with vitamin C and feed overwintering birds."
         },
@@ -251,8 +277,8 @@
           origin: "North America",
           season: "Mid – Late Summer",
           symbol: "Warmth & Vitality",
-          accent: "#c58b25",
-          image: "https://images.unsplash.com/photo-1470509037663-253afd7f0f51?auto=format&fit=crop&w=700&q=80",
+          accent: "#e2a238",
+          image: "https://images.unsplash.com/photo-1470509037663-253afd7f0f51?auto=format&fit=crop&w=750&q=84",
           description: "A towering composite bloom whose golden head actually houses up to 2,000 tiny individual florets arranged in mathematical Fibonacci spirals.",
           note: "Field note: Young buds track the sun from east to west each day—a motion called heliotropism."
         },
@@ -263,8 +289,8 @@
           origin: "Central Asia & Turkey",
           season: "Early – Late Spring",
           symbol: "Renewal & Elegance",
-          accent: "#c44d69",
-          image: "https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=700&q=80",
+          accent: "#d65d7a",
+          image: "https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=750&q=84",
           description: "Known for cup-shaped, velvety tepals in nearly every hue except pure blue, tulips emerge from bulbs that rely on winter chill to trigger flowering.",
           note: "Field note: Cut tulip stems continue growing and bending toward light even after being placed in a vase."
         },
@@ -275,8 +301,8 @@
           origin: "Mediterranean Basin",
           season: "Early – Late Summer",
           symbol: "Serenity & Clarity",
-          accent: "#6e5c94",
-          image: "https://images.unsplash.com/photo-1499002238440-d264edd596ec?auto=format&fit=crop&w=700&q=80",
+          accent: "#8372b2",
+          image: "https://images.unsplash.com/photo-1499002238440-d264edd596ec?auto=format&fit=crop&w=750&q=84",
           description: "An aromatic evergreen subshrub producing slender spires of violet-blue flowers rich in essential oils that attract honeybees and bumblebees.",
           note: "Field note: Crushing a single flower calyx releases linalool, prized in botany and aromatherapy alike."
         },
@@ -287,8 +313,8 @@
           origin: "East Asia",
           season: "Early Spring",
           symbol: "Fleeting Beauty",
-          accent: "#d68fa1",
-          image: "https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=700&q=80",
+          accent: "#e6a4b4",
+          image: "https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=750&q=84",
           description: "Delicate five-petaled blush clusters that blanket ornamental cherry trees before the leaves emerge, blooming briefly for one to two weeks.",
           note: "Field note: Notice the small cleft notch at the tip of each petal—the signature mark of true sakura."
         },
@@ -299,8 +325,8 @@
           origin: "Western North America",
           season: "Spring – Summer",
           symbol: "Golden Calm",
-          accent: "#d46a24",
-          image: "https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&fit=crop&w=700&q=80",
+          accent: "#e57d34",
+          image: "https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&fit=crop&w=750&q=84",
           description: "Silky, flame-orange blooms rising above finely divided blue-green foliage. Thrives in sun-drenched meadows and arid coastal slopes.",
           note: "Field note: Its petals fold tightly shut at dusk and on overcast days to shield pollen from moisture."
         },
@@ -311,8 +337,8 @@
           origin: "Central & Eastern Asia",
           season: "Late Spring",
           symbol: "Abundance & Honor",
-          accent: "#be667c",
-          image: "https://images.unsplash.com/photo-1468327768560-75b778cbb551?auto=format&fit=crop&w=700&q=80",
+          accent: "#d17a90",
+          image: "https://images.unsplash.com/photo-1468327768560-75b778cbb551?auto=format&fit=crop&w=750&q=84",
           description: "Lush, cloud-like double blooms with sweet citrus-rose fragrance. Long-lived herbaceous perennials that can flourish in the same spot for decades.",
           note: "Field note: Ants often visit unopened peony buds for their sweet nectar while guarding them from pests."
         },
@@ -323,8 +349,8 @@
           origin: "Western & Central Europe",
           season: "Spring – Autumn",
           symbol: "Innocence & Dawn",
-          accent: "#7b9358",
-          image: "https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=700&q=80",
+          accent: "#88a464",
+          image: "https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=750&q=84",
           description: "Cheerful star-like flower heads combining crisp white ray florets with a sunlit yellow central disc, carpeting lawns and wildflower meadows.",
           note: "Field note: Its name comes from the Old English 'day’s eye', as the petals open each morning with sunrise."
         },
@@ -335,8 +361,8 @@
           origin: "Mexico & Southwest US",
           season: "Summer – Autumn",
           symbol: "Harmony & Order",
-          accent: "#b55284",
-          image: "https://images.unsplash.com/photo-1444930694458-01babf71870c?auto=format&fit=crop&w=700&q=80",
+          accent: "#c9669a",
+          image: "https://images.unsplash.com/photo-1444930694458-01babf71870c?auto=format&fit=crop&w=750&q=84",
           description: "Airy, saucer-shaped blooms hovering on slender stems above feathery fern-like foliage, swaying effortlessly in the lightest garden breeze.",
           note: "Field note: Named from the Greek 'kosmos' for the neat, balanced symmetry of its eight broad petals."
         },
@@ -347,35 +373,36 @@
           origin: "Japan",
           season: "Summer – Autumn",
           symbol: "Gratitude & Depth",
-          accent: "#5a7ea6",
-          image: "https://images.unsplash.com/photo-1457089328109-e5d9bd499191?auto=format&fit=crop&w=700&q=80",
+          accent: "#6d96c4",
+          image: "https://images.unsplash.com/photo-1457089328109-e5d9bd499191?auto=format&fit=crop&w=750&q=84",
           description: "Voluminous globes of star-like sepals whose color naturally shifts like litmus paper—from vivid cobalt blue to rosy pink—based on soil pH.",
           note: "Field note: Acidic soil yields blue blooms by unlocking aluminum, while alkaline soil shifts petals pink."
         }
       ];
 
       function makeFallbackSVG(flower) {
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 420">
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 450">
           <defs>
             <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="${flower.accent}"/>
               <stop offset="100%" stop-color="#1d3528"/>
             </linearGradient>
           </defs>
-          <rect width="320" height="420" fill="url(#g)"/>
-          <circle cx="160" cy="175" r="78" fill="none" stroke="rgba(255,253,247,0.3)" stroke-width="1.5"/>
-          <text x="160" y="190" text-anchor="middle" fill="rgba(255,253,247,0.85)" font-size="48" font-family="Georgia,serif">✳</text>
-          <text x="160" y="295" text-anchor="middle" fill="#fffdf7" font-size="22" font-family="Georgia,serif">${flower.name}</text>
-          <text x="160" y="322" text-anchor="middle" fill="rgba(255,253,247,0.72)" font-size="13" font-style="italic" font-family="Georgia,serif">${flower.latin}</text>
+          <rect width="320" height="450" fill="url(#g)"/>
+          <circle cx="160" cy="185" r="76" fill="none" stroke="rgba(255,253,247,0.34)" stroke-width="1.5"/>
+          <text x="160" y="200" text-anchor="middle" fill="rgba(255,253,247,0.9)" font-size="48" font-family="Georgia,serif">✳</text>
+          <text x="160" y="312" text-anchor="middle" fill="#fffdf7" font-size="22" font-family="Georgia,serif">${flower.name}</text>
+          <text x="160" y="340" text-anchor="middle" fill="rgba(255,253,247,0.75)" font-size="13" font-style="italic" font-family="Georgia,serif">${flower.latin}</text>
         </svg>`;
         return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
       }
 
-      /* ---------- 1. 3D 10-FLOWER CAROUSEL & SPECIMEN MODAL ---------- */
+      /* ---------- 1. OPEN-RING CYLINDRICAL 3D CAROUSEL ---------- */
       const ring = document.getElementById("flowerCarouselRing");
       const stage = document.getElementById("flowerCarouselStage");
       const prevBtn = document.getElementById("fcPrev");
       const nextBtn = document.getElementById("fcNext");
+      const activeNameEl = document.getElementById("fcActiveName");
 
       const modal = document.getElementById("fcModal");
       const modalClose = document.getElementById("fcModalClose");
@@ -395,6 +422,7 @@
       if (ring && stage) {
         const count = FLOWERS.length;
         const stepDeg = 360 / count;
+        const cardEls = [];
         let currentAngle = 0;
         let targetAngle = 0;
         let isHovering = false;
@@ -403,6 +431,7 @@
         let startX = 0;
         let dragStartAngle = 0;
         let activeModalIdx = 0;
+        let lastFrontIdx = -1;
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
         FLOWERS.forEach((flower, idx) => {
@@ -416,22 +445,18 @@
           const img = document.createElement("img");
           img.src = flower.image;
           img.alt = flower.name;
-          img.loading = "lazy";
+          img.loading = "eager";
           img.decoding = "async";
           img.draggable = false;
           img.addEventListener("error", () => {
             img.src = makeFallbackSVG(flower);
           }, { once: true });
 
-          const badge = document.createElement("span");
-          badge.className = "fc-card-num";
-          badge.textContent = String(idx + 1).padStart(2, "0");
+          const pill = document.createElement("span");
+          pill.className = "fc-card-pill";
+          pill.textContent = flower.name;
 
-          const caption = document.createElement("div");
-          caption.className = "fc-card-caption";
-          caption.innerHTML = `<strong>${flower.name}</strong><span>${flower.latin}</span>`;
-
-          item.append(img, badge, caption);
+          item.append(img, pill);
 
           item.addEventListener("click", (e) => {
             e.stopPropagation();
@@ -440,6 +465,7 @@
           });
 
           ring.appendChild(item);
+          cardEls.push(item);
         });
 
         function openModal(idx) {
@@ -483,12 +509,12 @@
 
         prevBtn.addEventListener("click", (e) => {
           e.stopPropagation();
-          targetAngle += stepDeg;
+          targetAngle = Math.round((targetAngle + stepDeg) / stepDeg) * stepDeg;
         });
 
         nextBtn.addEventListener("click", (e) => {
           e.stopPropagation();
-          targetAngle -= stepDeg;
+          targetAngle = Math.round((targetAngle - stepDeg) / stepDeg) * stepDeg;
         });
 
         stage.addEventListener("mouseenter", () => { isHovering = true; });
@@ -506,25 +532,56 @@
           if (!isDragging) return;
           const dx = e.clientX - startX;
           if (Math.abs(dx) > 6) dragMoved = true;
-          targetAngle = dragStartAngle + dx * 0.28;
+          targetAngle = dragStartAngle + dx * 0.25;
         });
 
         window.addEventListener("pointerup", () => {
           if (!isDragging) return;
           isDragging = false;
-          setTimeout(() => { dragMoved = false; }, 40);
+          setTimeout(() => { dragMoved = false; }, 45);
         });
 
         stage.addEventListener("click", (e) => {
           e.stopPropagation();
         });
 
+        function updateDepthShading() {
+          let bestIdx = 0;
+          let bestCos = -2;
+
+          for (let i = 0; i < count; i++) {
+            const worldDeg = i * stepDeg + currentAngle;
+            const rad = (worldDeg * Math.PI) / 180;
+            const depth = Math.cos(rad); // +1 front center, -1 back center
+
+            if (depth > bestCos) {
+              bestCos = depth;
+              bestIdx = i;
+            }
+
+            // Softly recess rear cards while keeping front & side cards vivid
+            const brightness = 0.78 + ((depth + 1) / 2) * 0.24; // 0.78 back -> 1.02 front
+            const opacity = depth < -0.15 ? 0.78 + (depth + 1) * 0.2 : 1;
+            cardEls[i].style.filter = `brightness(${brightness.toFixed(3)})`;
+            cardEls[i].style.opacity = opacity.toFixed(3);
+            cardEls[i].classList.toggle("is-front", depth > 0.92);
+          }
+
+          if (bestIdx !== lastFrontIdx) {
+            lastFrontIdx = bestIdx;
+            if (activeNameEl) {
+              activeNameEl.textContent = FLOWERS[bestIdx].name;
+            }
+          }
+        }
+
         function animateCarousel() {
           if (!reducedMotion && !isHovering && !isDragging && modal.hidden) {
-            targetAngle -= 0.11;
+            targetAngle -= 0.1;
           }
           currentAngle += (targetAngle - currentAngle) * 0.085;
-          ring.style.transform = `rotateY(${currentAngle.toFixed(3)}deg)`;
+          ring.style.transform = `translateZ(var(--carousel-z)) rotateY(${currentAngle.toFixed(3)}deg)`;
+          updateDepthShading();
           requestAnimationFrame(animateCarousel);
         }
         requestAnimationFrame(animateCarousel);
@@ -542,15 +599,14 @@
         let tarX = 0, tarY = 0;
         let inX = 0, inY = 0;
         let tarInX = 0, tarInY = 0;
-        const RADIUS = 210;
-        const MAX_SHIFT_X = 46;
+        const RADIUS = 215;
+        const MAX_SHIFT_X = 48;
         const MAX_SHIFT_Y = 30;
 
         dropZone.addEventListener("pointermove", (e) => {
           const rect = chooseBtn.getBoundingClientRect();
           if (rect.width === 0 || rect.height === 0) return;
 
-          // Compensate for current translation so center stays stable
           const centerX = rect.left + rect.width / 2 - curX;
           const centerY = rect.top + rect.height / 2 - curY;
           const dx = e.clientX - centerX;
@@ -559,8 +615,8 @@
 
           if (dist < RADIUS) {
             const pull = Math.pow(1 - dist / RADIUS, 0.55);
-            tarX = Math.max(-MAX_SHIFT_X, Math.min(MAX_SHIFT_X, dx * 0.42 * (0.45 + pull)));
-            tarY = Math.max(-MAX_SHIFT_Y, Math.min(MAX_SHIFT_Y, dy * 0.42 * (0.45 + pull)));
+            tarX = Math.max(-MAX_SHIFT_X, Math.min(MAX_SHIFT_X, dx * 0.44 * (0.45 + pull)));
+            tarY = Math.max(-MAX_SHIFT_Y, Math.min(MAX_SHIFT_Y, dy * 0.44 * (0.45 + pull)));
             tarInX = tarX * 0.28;
             tarInY = tarY * 0.28;
 
@@ -610,6 +666,62 @@
         }
         requestAnimationFrame(animateMagnet);
       }
+
+      /* ---------- 3. DARK THEME RELIABILITY & SCROLL-AWARE TOPBAR ---------- */
+      const topbar = document.getElementById("topbar");
+      const inkLayer = document.querySelector(".ink-transition");
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      const themeBtn = document.getElementById("themeToggle");
+
+      function updateTopbarScroll() {
+        if (!topbar) return;
+        topbar.classList.toggle("is-scrolled", window.scrollY > 40);
+      }
+      window.addEventListener("scroll", updateTopbarScroll, { passive: true });
+      updateTopbarScroll();
+
+      function isDarkActive() {
+        return (
+          document.body.classList.contains("dark-mode") ||
+          document.documentElement.classList.contains("dark-mode") ||
+          document.documentElement.getAttribute("data-theme") === "dark" ||
+          document.body.getAttribute("data-theme") === "dark"
+        );
+      }
+
+      let lastDarkState = isDarkActive();
+      let rippleTimer = null;
+
+      function syncThemeState(triggerRipple) {
+        const dark = isDarkActive();
+        document.documentElement.classList.toggle("dark-mode", dark);
+        if (themeMeta) {
+          themeMeta.setAttribute("content", dark ? "#0f1c16" : "#f5f1e6");
+        }
+        if (themeBtn) {
+          themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+          themeBtn.setAttribute("aria-pressed", String(dark));
+        }
+
+        if (triggerRipple && inkLayer && dark !== lastDarkState) {
+          inkLayer.style.background = dark ? "#0f1c16" : "#f5f1e6";
+          inkLayer.classList.remove("ink-pulse");
+          void inkLayer.offsetWidth;
+          inkLayer.classList.add("ink-pulse");
+          clearTimeout(rippleTimer);
+          rippleTimer = setTimeout(() => {
+            inkLayer.classList.remove("ink-pulse");
+          }, 760);
+        }
+        lastDarkState = dark;
+      }
+
+      syncThemeState(false);
+
+      // Watch for class/attribute theme changes triggered by app.js
+      const themeObserver = new MutationObserver(() => syncThemeState(true));
+      themeObserver.observe(document.body, { attributes: true, attributeFilter: ["class", "data-theme"] });
+      themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     })();
   </script>
 </body>
