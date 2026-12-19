@@ -76,7 +76,6 @@ html.dark-mode,
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 90px;
   background: var(--paper);
 }
@@ -116,6 +115,36 @@ a {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+/* ---------- TOP SCROLL PROGRESS INDICATOR ---------- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  z-index: 70;
+  background: linear-gradient(90deg, var(--gray-mid), var(--ink));
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+/* ---------- PAGE-TO-PAGE SMOOTH SCROLL REVEALS ---------- */
+.js-scroll-ready .reveal-el {
+  opacity: 0;
+  transform: translate3d(0, 44px, 0) scale(0.985);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.js-scroll-ready .reveal-el.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 /* ---------- HEADER / TOPBAR ---------- */
@@ -317,7 +346,7 @@ html.dark-mode .moon-icon,
   color: var(--ink);
 }
 
-/* ---------- HERO: NAME REVEAL -> SMALL EXPANDING FRAME + MONOCHROME GALAXY HOVER ---------- */
+/* ---------- HERO: NAME REVEAL -> SMALL EXPANDING FRAME + LIQUID MILKY WAY REVEAL ---------- */
 .hero {
   height: min(920px, 100svh);
   min-height: 670px;
@@ -390,6 +419,7 @@ html.dark-mode .moon-icon,
   animation: heroReveal 1.9s cubic-bezier(0.2, 0.7, 0.2, 1) 1.15s forwards;
   filter: grayscale(35%) contrast(1.08) brightness(0.84);
   transition: filter 0.6s ease;
+  will-change: transform;
 }
 
 body.dark-mode .hero-image,
@@ -408,7 +438,7 @@ html.dark-mode .hero-image {
   transition: background 0.6s ease;
 }
 
-/* Interactive Galaxy Hover Reveal Canvas */
+/* Liquid Milky Way Canvas Overlay */
 .hero-galaxy-canvas {
   position: absolute;
   inset: 0;
@@ -417,18 +447,6 @@ html.dark-mode .hero-image {
   z-index: 2;
   pointer-events: none;
   opacity: 0;
-  -webkit-mask-image: radial-gradient(
-    circle 270px at var(--gx, 50%) var(--gy, 50%),
-    rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.82) 48%,
-    rgba(0, 0, 0, 0) 100%
-  );
-  mask-image: radial-gradient(
-    circle 270px at var(--gx, 50%) var(--gy, 50%),
-    rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.82) 48%,
-    rgba(0, 0, 0, 0) 100%
-  );
   transition: opacity 0.45s ease;
 }
 
@@ -452,6 +470,7 @@ html.dark-mode .hero-image {
   transform: translateY(-45%);
   max-width: 780px;
   z-index: 4;
+  will-change: transform, opacity;
 }
 
 /* Golden Ratio Character Spacing & Hierarchy */
@@ -2117,6 +2136,11 @@ html.dark-mode .footer {
 
   .hero-expand-frame {
     clip-path: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .js-scroll-ready .reveal-el {
     opacity: 1 !important;
     transform: none !important;
   }
