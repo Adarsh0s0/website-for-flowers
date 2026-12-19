@@ -1,5 +1,5 @@
 // Set this to the deployed Vercel server URL, e.g. https://flowers-api-yourname.vercel.app
-const API_BASE_URL = "https://website-for-flowers1.vercel.app";
+const API_BASE_URL = "website-for-flowers.vercel.app";
 const $ = (id) => document.getElementById(id);
 const fileInput = $("flowerInput"), choosePhoto = $("choosePhoto"), dropZone = $("dropZone");
 let selectedFile = null;
