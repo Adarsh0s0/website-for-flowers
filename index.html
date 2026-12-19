@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <div class="ink-transition" aria-hidden="true"></div>
 
   <header class="topbar" id="topbar">
@@ -34,7 +35,7 @@
   </header>
 
   <main>
-    <!-- HERO: Short Name Reveal -> Small Frame Expanding into Full Hero + Galaxy Hover Reveal -->
+    <!-- HERO: Short Name Reveal -> Small Frame Expanding into Full Hero + Liquid Milky Way Reveal -->
     <section class="hero" id="home">
       <!-- Stage 1: Short Name Reveal before frame expansion -->
       <div class="hero-intro-splash" aria-hidden="true">
@@ -44,15 +45,15 @@
 
       <!-- Stage 2: Small Centered Frame that grows into full Hero Section -->
       <div class="hero-expand-frame" id="heroExpandFrame">
-        <div class="hero-image" role="img" aria-label="Softly lit botanical flower photograph"></div>
+        <div class="hero-image" id="heroImage" role="img" aria-label="Softly lit botanical flower photograph"></div>
         <div class="hero-shade"></div>
 
-        <!-- Interactive Monochrome Galaxy Hover Reveal Layer -->
+        <!-- Liquid Mouse Reveal Canvas showing the Milky Way Galaxy -->
         <canvas class="hero-galaxy-canvas" id="heroGalaxyCanvas" aria-hidden="true"></canvas>
 
         <div class="hero-frame" aria-hidden="true"></div>
 
-        <div class="hero-copy">
+        <div class="hero-copy" id="heroCopy">
           <p class="eyebrow hero-eyebrow">A FIELD GUIDE FOR THE CURIOUS</p>
           <h1 class="hero-title" aria-label="flowers">
             <span>f</span><span>l</span><span>o</span><span>w</span><span>e</span><span>r</span><span>s</span>
@@ -66,23 +67,23 @@
 
         <div class="hero-foot">
           <span>01 / DISCOVER</span>
-          <span class="hero-galaxy-cue">HOVER TO REVEAL THE NIGHT SKY</span>
+          <span class="hero-galaxy-cue">GLIDE TO REVEAL THE MILKY WAY</span>
           <span>GROW YOUR CURIOSITY</span>
         </div>
         <div class="hero-vertical">BOTANICAL DISCOVERY — EST. 2026</div>
       </div>
     </section>
 
-    <!-- EDITORIAL INTRO (Golden Ratio Typography & Spacing) -->
-    <section class="intro section-wrap">
-      <div class="intro-rule" aria-hidden="true">
+    <!-- EDITORIAL INTRO (Golden Ratio Typography & Smooth Scroll Reveal) -->
+    <section class="intro section-wrap" data-scroll-section>
+      <div class="intro-rule reveal-el" style="--reveal-delay: 0ms" aria-hidden="true">
         <span>SPECIMEN ARCHIVE</span>
         <span>NO. 01 — BOTANY</span>
       </div>
-      <p class="eyebrow">A SMALL WINDOW INTO NATURE</p>
+      <p class="eyebrow reveal-el" style="--reveal-delay: 70ms">A SMALL WINDOW INTO NATURE</p>
       <div class="intro-grid">
-        <h2>Look closer.<br><em>Know more.</em></h2>
-        <div class="intro-copy">
+        <h2 class="reveal-el" style="--reveal-delay: 140ms">Look closer.<br><em>Know more.</em></h2>
+        <div class="intro-copy reveal-el" style="--reveal-delay: 220ms">
           <p class="intro-subhead">Every petal carries a quiet architecture of light, lineage, and form.</p>
           <p>Found a flower on your walk, in your garden, or somewhere unexpected? Give it a photograph. We'll help you discover its name and the details behind it.</p>
           <div class="intro-metrics" aria-hidden="true">
@@ -95,18 +96,18 @@
     </section>
 
     <!-- PHOTO IDENTIFICATION + CYLINDRICAL 3D FLOWER CAROUSEL + MAGNETIC UPLOAD BUTTON -->
-    <section class="identify-section section-wrap" id="identify">
+    <section class="identify-section section-wrap" id="identify" data-scroll-section>
       <div class="section-heading">
-        <div>
+        <div class="reveal-el" style="--reveal-delay: 0ms">
           <p class="eyebrow">02 — PHOTO IDENTIFICATION</p>
           <h2>What flower<br><em>is this?</em></h2>
         </div>
-        <p class="section-note">A clear photo of the flower is a great place to start. For best results, keep one plant in focus and use natural light.</p>
+        <p class="section-note reveal-el" style="--reveal-delay: 120ms">A clear photo of the flower is a great place to start. For best results, keep one plant in focus and use natural light.</p>
       </div>
 
       <div class="upload-layout">
         <!-- Central Dropzone featuring the Cylindrical 3D 10-Flower Carousel & Magnetic Upload Button -->
-        <div class="upload-card" id="dropZone">
+        <div class="upload-card reveal-el" id="dropZone" style="--reveal-delay: 160ms">
           <input type="file" id="flowerInput" accept="image/jpeg,image/png" hidden>
 
           <!-- Studio Monochrome Halo & Minimal Floating Corner Accents -->
@@ -171,7 +172,7 @@
         </div>
 
         <!-- Identification Action Panel -->
-        <div class="identify-aside">
+        <div class="identify-aside reveal-el" style="--reveal-delay: 240ms">
           <div class="aside-copy">
             <p class="eyebrow">THE IDENTIFICATION</p>
             <h3>One photo.<br><em>A new discovery.</em></h3>
@@ -197,15 +198,15 @@
     </section>
 
     <!-- SEARCH BY NAME -->
-    <section class="name-section" id="by-name">
+    <section class="name-section" id="by-name" data-scroll-section>
       <div class="name-inner section-wrap">
-        <p class="eyebrow">03 — KNOW THE NAME?</p>
+        <p class="eyebrow reveal-el" style="--reveal-delay: 0ms">03 — KNOW THE NAME?</p>
         <div class="name-grid">
-          <div>
+          <div class="reveal-el" style="--reveal-delay: 90ms">
             <h2>Some names<br>stay with <em>you.</em></h2>
             <p class="muted">Search a flower by its common or scientific name to inspect its taxonomy and lineage.</p>
           </div>
-          <form class="name-search" id="nameSearchForm">
+          <form class="name-search reveal-el" id="nameSearchForm" style="--reveal-delay: 180ms">
             <label for="nameInput">FLOWER NAME</label>
             <div class="search-line">
               <input id="nameInput" type="search" placeholder="e.g. Hibiscus, Rosa..." autocomplete="off" required>
@@ -219,21 +220,21 @@
     </section>
 
     <!-- RECENT FIELD NOTES -->
-    <section class="recent-section section-wrap" id="recent">
-      <div class="section-heading recent-heading">
+    <section class="recent-section section-wrap" id="recent" data-scroll-section>
+      <div class="section-heading recent-heading reveal-el" style="--reveal-delay: 0ms">
         <div>
           <p class="eyebrow">04 — YOUR FIELD NOTES</p>
           <h2>Recently <em>seen.</em></h2>
         </div>
         <button class="text-button" id="clearRecent" type="button">Clear history ×</button>
       </div>
-      <div class="recent-grid" id="recentGrid">
+      <div class="recent-grid reveal-el" id="recentGrid" style="--reveal-delay: 120ms">
         <p class="muted empty-recent">Your discoveries will appear here.</p>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="footer reveal-el" style="--reveal-delay: 40ms">
     <a class="wordmark footer-mark" href="#home">flowers<span>✳</span></a>
     <p>Made for people who look a little closer.</p>
     <span class="footer-credit">PLANT IDENTIFICATION POWERED BY PL@NTNET</span>
@@ -269,60 +270,77 @@
   <!-- Preserved original application script -->
   <script src="app.js"></script>
 
-  <!-- UI Enhancement Script: Monochrome Galaxy Hover + 3D Carousel + Modal + Magnetic Button + Dark Theme Sync -->
+  <!-- UI Enhancement Script: Liquid Milky Way Reveal + Smooth Scroll Transitions + 3D Carousel + Magnetic Button + Dark Theme -->
   <script>
     (() => {
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const modal = document.getElementById("fcModal");
 
-      /* ---------- 0. MONOCHROME HERO GALAXY HOVER REVEAL ---------- */
+      /* ---------- 0. LIQUID MOUSE REVEAL: MILKY WAY GALAXY ---------- */
       const heroSection = document.getElementById("home");
       const galaxyCanvas = document.getElementById("heroGalaxyCanvas");
 
       if (heroSection && galaxyCanvas) {
         const ctx = galaxyCanvas.getContext("2d");
+        const maskCanvas = document.createElement("canvas");
+        const maskCtx = maskCanvas.getContext("2d");
+
+        // Preload real Milky Way galaxy photograph (with procedural Milky Way band always layered seamlessly)
+        const milkyWayImg = new Image();
+        let milkyWayLoaded = false;
+        milkyWayImg.onload = () => { milkyWayLoaded = true; };
+        milkyWayImg.src = "https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=2100&q=86";
+
         let width = 0;
         let height = 0;
         let dpr = 1;
-        let stars = [];
-        let nebulae = [];
+        let mwStars = [];
+        let bgStars = [];
         let pointerActive = false;
         let tarX = 0.5;
         let tarY = 0.5;
         let curX = 0.5;
         let curY = 0.5;
+        let velX = 0;
+        let velY = 0;
+        let moveAngle = 0;
+        let smoothSpeed = 0;
         let revealAlpha = 0;
+        const trail = [];
 
-        // Pure Off-White & Silver-Gray starlight tones
-        const STAR_COLORS = [
-          [250, 249, 246], // Crisp Off-White
-          [236, 235, 230], // Soft Off-White
-          [190, 190, 186], // Silver Gray
-          [145, 145, 142]  // Mid Gray
-        ];
-
-        function seedGalaxy() {
+        function seedMilkyWay() {
           const area = Math.max(width * height, 1);
-          const starCount = Math.min(260, Math.max(110, Math.floor(area / 4800)));
-          stars = Array.from({ length: starCount }, () => {
-            const color = STAR_COLORS[Math.floor(Math.random() * STAR_COLORS.length)];
+          const bandCount = Math.min(440, Math.max(200, Math.floor(area / 2800)));
+          const bgCount = Math.min(180, Math.max(85, Math.floor(area / 6800)));
+
+          // Concentrate dense stars along a diagonal Milky Way band (bottom-left to top-right)
+          mwStars = Array.from({ length: bandCount }, () => {
+            const u = Math.random(); // Position along the galactic plane
+            // Gaussian-like spread around the Milky Way core axis
+            const spread = ((Math.random() + Math.random() + Math.random()) / 3 - 0.5) * 0.42;
+            const nx = u * 1.16 - 0.08 + spread * 0.55;
+            const ny = (1 - u) * 1.05 - 0.02 + spread * 0.82;
+            const coreBoost = Math.max(0, 1 - Math.abs(spread) * 5.2);
+            const isHeroStar = Math.random() < 0.09;
             return {
-              x: Math.random() * width,
-              y: Math.random() * height,
-              r: Math.random() * 1.7 + 0.45,
+              x: nx * width,
+              y: ny * height,
+              r: isHeroStar ? Math.random() * 1.7 + 1.15 : Math.random() * 1.05 + 0.3,
+              alpha: 0.35 + coreBoost * 0.6,
               phase: Math.random() * Math.PI * 2,
-              speed: Math.random() * 0.025 + 0.008,
-              vx: (Math.random() - 0.5) * 0.08,
-              vy: (Math.random() - 0.5) * 0.08,
-              color
+              speed: Math.random() * 0.03 + 0.008,
+              sparkle: isHeroStar
             };
           });
 
-          nebulae = [
-            { rx: 0.28, ry: 0.36, rad: 0.38, col: "rgba(210, 210, 206, 0.22)" },
-            { rx: 0.68, ry: 0.44, rad: 0.36, col: "rgba(155, 155, 150, 0.24)" },
-            { rx: 0.50, ry: 0.64, rad: 0.42, col: "rgba(244, 243, 238, 0.16)" },
-            { rx: 0.80, ry: 0.24, rad: 0.30, col: "rgba(125, 125, 122, 0.22)" }
-          ];
+          bgStars = Array.from({ length: bgCount }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 1.05 + 0.3,
+            alpha: Math.random() * 0.5 + 0.2,
+            phase: Math.random() * Math.PI * 2,
+            speed: Math.random() * 0.02 + 0.006
+          }));
         }
 
         function resizeGalaxy() {
@@ -330,10 +348,16 @@
           width = Math.max(rect.width, 1);
           height = Math.max(rect.height, 1);
           dpr = Math.min(window.devicePixelRatio || 1, 2);
+
           galaxyCanvas.width = Math.round(width * dpr);
           galaxyCanvas.height = Math.round(height * dpr);
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          seedGalaxy();
+
+          maskCanvas.width = Math.round(width * dpr);
+          maskCanvas.height = Math.round(height * dpr);
+          maskCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          seedMilkyWay();
         }
 
         resizeGalaxy();
@@ -362,122 +386,412 @@
           heroSection.classList.remove("galaxy-active");
         });
 
-        function renderGalaxy(time) {
-          curX += (tarX - curX) * 0.12;
-          curY += (tarY - curY) * 0.12;
-          revealAlpha += ((pointerActive ? 1 : 0) - revealAlpha) * 0.08;
+        // Build closed organic fluid contour path using smoothed quadratic midpoints
+        function traceLiquidBlob(targetCtx, cx, cy, baseR, time, stretch, angle, seed) {
+          const pts = [];
+          const count = 28;
+          for (let i = 0; i < count; i++) {
+            const theta = (i / count) * Math.PI * 2;
+            const wave1 = Math.sin(theta * 3 + time * 2.1 + seed) * 0.105;
+            const wave2 = Math.cos(theta * 5 - time * 1.65 + seed * 1.4) * 0.062;
+            const wave3 = Math.sin(theta * 2 + time * 1.15 - seed) * 0.055;
+            const dir = Math.cos(theta - angle);
+            // Hydrodynamic stretch along direction of pointer travel
+            const flowStretch = 1 + stretch * (dir * dir * 0.55 + dir * 0.24);
+            const r = baseR * (1 + wave1 + wave2 + wave3) * flowStretch;
+            pts.push({
+              x: cx + Math.cos(theta) * r,
+              y: cy + Math.sin(theta) * r
+            });
+          }
+
+          targetCtx.beginPath();
+          const firstMidX = (pts[count - 1].x + pts[0].x) / 2;
+          const firstMidY = (pts[count - 1].y + pts[0].y) / 2;
+          targetCtx.moveTo(firstMidX, firstMidY);
+
+          for (let i = 0; i < count; i++) {
+            const next = pts[(i + 1) % count];
+            const midX = (pts[i].x + next.x) / 2;
+            const midY = (pts[i].y + next.y) / 2;
+            targetCtx.quadraticCurveTo(pts[i].x, pts[i].y, midX, midY);
+          }
+          targetCtx.closePath();
+        }
+
+        function drawMilkyWayScene(tSec, parallaxX, parallaxY) {
+          // 1. Deep obsidian space foundation
+          ctx.fillStyle = "#060607";
+          ctx.fillRect(0, 0, width, height);
+
+          // 2. High-res Milky Way Galaxy photo (cover-fit + subtle monochrome starlight tone)
+          if (milkyWayLoaded && milkyWayImg.naturalWidth > 0) {
+            const overscan = 1.08;
+            const imgRatio = milkyWayImg.naturalWidth / milkyWayImg.naturalHeight;
+            const boxRatio = width / height;
+            let drawW, drawH;
+            if (imgRatio > boxRatio) {
+              drawH = height * overscan;
+              drawW = drawH * imgRatio;
+            } else {
+              drawW = width * overscan;
+              drawH = drawW / imgRatio;
+            }
+            const ox = (width - drawW) / 2 + parallaxX;
+            const oy = (height - drawH) / 2 + parallaxY;
+
+            ctx.save();
+            ctx.globalAlpha = 0.88;
+            ctx.drawImage(milkyWayImg, ox, oy, drawW, drawH);
+            ctx.restore();
+
+            // Harmonize photo with the black/off-white/gray palette while preserving cosmic luminance
+            ctx.save();
+            ctx.globalCompositeOperation = "saturation";
+            ctx.fillStyle = "rgba(128, 128, 128, 0.72)";
+            ctx.fillRect(0, 0, width, height);
+            ctx.restore();
+          }
+
+          // 3. Procedural Milky Way Galactic Core & Great Rift Dust Lane (depth + crisp diagonal band)
+          ctx.save();
+          ctx.translate(width * 0.5 + parallaxX * 1.15, height * 0.5 + parallaxY * 1.15);
+          ctx.rotate(-0.56);
+
+          const diag = Math.hypot(width, height);
+          const coreGrad = ctx.createRadialGradient(0, 0, 10, 0, 0, diag * 0.42);
+          coreGrad.addColorStop(0, "rgba(250, 249, 246, 0.34)");
+          coreGrad.addColorStop(0.28, "rgba(225, 224, 218, 0.18)");
+          coreGrad.addColorStop(0.62, "rgba(145, 145, 142, 0.08)");
+          coreGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+          ctx.scale(1.45, 0.44);
+          ctx.fillStyle = coreGrad;
+          ctx.beginPath();
+          ctx.arc(0, 0, diag * 0.42, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Dark cosmic dust rift slicing through the Milky Way core
+          const riftGrad = ctx.createRadialGradient(0, 8, 2, 0, 8, diag * 0.28);
+          riftGrad.addColorStop(0, "rgba(6, 6, 7, 0.58)");
+          riftGrad.addColorStop(0.5, "rgba(10, 10, 11, 0.25)");
+          riftGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+          ctx.fillStyle = riftGrad;
+          ctx.beginPath();
+          ctx.ellipse(0, 8, diag * 0.34, diag * 0.065, 0.04, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          // 4. Twinkling Milky Way Band Stars & Deep-Space Background Stars
+          for (const s of bgStars) {
+            const tw = 0.55 + 0.45 * Math.sin(tSec * s.speed * 70 + s.phase);
+            ctx.fillStyle = `rgba(232, 231, 226, ${(s.alpha * tw).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(s.x + parallaxX * 0.5, s.y + parallaxY * 0.5, s.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          for (const s of mwStars) {
+            const tw = 0.5 + 0.5 * Math.sin(tSec * s.speed * 75 + s.phase);
+            const sx = s.x + parallaxX * 1.25;
+            const sy = s.y + parallaxY * 1.25;
+            const a = Math.min(1, s.alpha * tw);
+
+            ctx.fillStyle = `rgba(250, 249, 246, ${a.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (s.sparkle && a > 0.55) {
+              const arm = s.r * 3.8;
+              ctx.strokeStyle = `rgba(250, 249, 246, ${(a * 0.48).toFixed(3)})`;
+              ctx.lineWidth = 0.7;
+              ctx.beginPath();
+              ctx.moveTo(sx - arm, sy);
+              ctx.lineTo(sx + arm, sy);
+              ctx.moveTo(sx, sy - arm);
+              ctx.lineTo(sx, sy + arm);
+              ctx.stroke();
+            }
+          }
+        }
+
+        function renderLiquidMilkyWay(now) {
+          const tSec = now * 0.001;
+          const prevX = curX * width;
+          const prevY = curY * height;
+
+          // Spring-smoothed liquid head tracking
+          curX += (tarX - curX) * 0.13;
+          curY += (tarY - curY) * 0.13;
+          revealAlpha += ((pointerActive ? 1 : 0) - revealAlpha) * 0.085;
 
           const px = curX * width;
           const py = curY * height;
+          velX = px - prevX;
+          velY = py - prevY;
+          const instSpeed = Math.hypot(velX, velY);
+          smoothSpeed += (instSpeed - smoothSpeed) * 0.16;
 
-          galaxyCanvas.style.setProperty("--gx", `${px.toFixed(1)}px`);
-          galaxyCanvas.style.setProperty("--gy", `${py.toFixed(1)}px`);
-
-          if (revealAlpha > 0.008) {
-            ctx.clearRect(0, 0, width, height);
-
-            // Deep obsidian cosmic backdrop inside spotlight
-            const spaceGrad = ctx.createRadialGradient(px, py, 12, px, py, 320);
-            spaceGrad.addColorStop(0, "rgba(8, 8, 8, 0.92)");
-            spaceGrad.addColorStop(0.55, "rgba(16, 16, 16, 0.80)");
-            spaceGrad.addColorStop(1, "rgba(10, 10, 10, 0)");
-            ctx.fillStyle = spaceGrad;
-            ctx.fillRect(0, 0, width, height);
-
-            // Drifting silver-gray & off-white nebula clouds
-            const shiftX = (curX - 0.5) * -36;
-            const shiftY = (curY - 0.5) * -28;
-            for (const n of nebulae) {
-              const nx = n.rx * width + shiftX;
-              const ny = n.ry * height + shiftY;
-              const nr = n.rad * Math.max(width, height) * 0.52;
-              const ng = ctx.createRadialGradient(nx, ny, 0, nx, ny, nr);
-              ng.addColorStop(0, n.col);
-              ng.addColorStop(1, "rgba(0, 0, 0, 0)");
-              ctx.fillStyle = ng;
-              ctx.beginPath();
-              ctx.arc(nx, ny, nr, 0, Math.PI * 2);
-              ctx.fill();
-            }
-
-            // Soft cursor mist halo
-            const cursorGlow = ctx.createRadialGradient(px, py, 0, px, py, 195);
-            cursorGlow.addColorStop(0, "rgba(244, 243, 238, 0.22)");
-            cursorGlow.addColorStop(0.45, "rgba(160, 160, 156, 0.12)");
-            cursorGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
-            ctx.fillStyle = cursorGlow;
-            ctx.beginPath();
-            ctx.arc(px, py, 195, 0, Math.PI * 2);
-            ctx.fill();
-
-            // Nearby stars & delicate off-white constellation threads
-            const nearStars = [];
-            for (const s of stars) {
-              if (!reducedMotion) {
-                s.x += s.vx;
-                s.y += s.vy;
-                if (s.x < 0) s.x = width;
-                if (s.x > width) s.x = 0;
-                if (s.y < 0) s.y = height;
-                if (s.y > height) s.y = 0;
-              }
-
-              const dx = s.x - px;
-              const dy = s.y - py;
-              const dist = Math.hypot(dx, dy);
-              if (dist > 310) continue;
-
-              const twinkle = 0.52 + 0.48 * Math.sin(time * s.speed * 0.08 + s.phase);
-              const edgeFade = Math.max(0, 1 - dist / 310);
-              const alpha = twinkle * edgeFade * revealAlpha;
-
-              if (dist < 175 && s.r > 1.05) {
-                nearStars.push({ x: s.x, y: s.y, edgeFade });
-              }
-
-              const [r, g, b] = s.color;
-              ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
-              ctx.beginPath();
-              ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-              ctx.fill();
-
-              if (s.r > 1.55 && alpha > 0.35) {
-                ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${(alpha * 0.55).toFixed(3)})`;
-                ctx.lineWidth = 0.7;
-                const arm = s.r * 3.4;
-                ctx.beginPath();
-                ctx.moveTo(s.x - arm, s.y);
-                ctx.lineTo(s.x + arm, s.y);
-                ctx.moveTo(s.x, s.y - arm);
-                ctx.lineTo(s.x, s.y + arm);
-                ctx.stroke();
-              }
-            }
-
-            ctx.lineWidth = 0.65;
-            for (let i = 0; i < nearStars.length; i++) {
-              for (let j = i + 1; j < nearStars.length; j++) {
-                const d = Math.hypot(nearStars[i].x - nearStars[j].x, nearStars[i].y - nearStars[j].y);
-                if (d < 88) {
-                  const lineAlpha = (1 - d / 88) * 0.28 * revealAlpha;
-                  ctx.strokeStyle = `rgba(244, 243, 238, ${lineAlpha.toFixed(3)})`;
-                  ctx.beginPath();
-                  ctx.moveTo(nearStars[i].x, nearStars[i].y);
-                  ctx.lineTo(nearStars[j].x, nearStars[j].y);
-                  ctx.stroke();
-                }
-              }
-            }
-          } else {
-            ctx.clearRect(0, 0, width, height);
+          if (instSpeed > 0.45) {
+            moveAngle = Math.atan2(velY, velX);
           }
 
-          requestAnimationFrame(renderGalaxy);
+          // Spawn fluid droplets along cursor motion wake
+          if (pointerActive && instSpeed > 1.2 && !reducedMotion) {
+            trail.push({
+              x: px + (Math.random() - 0.5) * 14,
+              y: py + (Math.random() - 0.5) * 14,
+              vx: -velX * 0.06 + (Math.random() - 0.5) * 0.65,
+              vy: -velY * 0.06 + (Math.random() - 0.5) * 0.65,
+              r: Math.min(132, 62 + instSpeed * 1.45),
+              life: 1,
+              seed: Math.random() * 10
+            });
+            if (trail.length > 22) trail.shift();
+          }
+
+          // Update liquid wake droplets
+          for (let i = trail.length - 1; i >= 0; i--) {
+            const d = trail[i];
+            d.x += d.vx;
+            d.y += d.vy;
+            d.vx *= 0.94;
+            d.vy *= 0.94;
+            d.life -= pointerActive ? 0.024 : 0.045;
+            if (d.life <= 0.01) trail.splice(i, 1);
+          }
+
+          ctx.clearRect(0, 0, width, height);
+
+          if (revealAlpha > 0.01 || trail.length > 0) {
+            // Step 1: Paint organic liquid silhouette onto offscreen mask canvas
+            maskCtx.clearRect(0, 0, width, height);
+
+            const stretch = Math.min(0.68, smoothSpeed / 28);
+            const baseR = (158 + Math.min(48, smoothSpeed * 1.15)) * (0.45 + revealAlpha * 0.55);
+
+            // Soft feathered outer liquid halo
+            if (revealAlpha > 0.01) {
+              maskCtx.save();
+              maskCtx.globalAlpha = Math.min(1, revealAlpha * 0.42);
+              traceLiquidBlob(maskCtx, px, py, baseR * 1.22, tSec, stretch * 0.85, moveAngle, 0.3);
+              maskCtx.fillStyle = "#ffffff";
+              maskCtx.fill();
+
+              // Crisp central liquid body
+              maskCtx.globalAlpha = Math.min(1, revealAlpha);
+              traceLiquidBlob(maskCtx, px, py, baseR, tSec, stretch, moveAngle, 0.3);
+              maskCtx.fill();
+
+              // Secondary orbiting liquid lobe for genuine fluid tension
+              const lobeOffset = 34 + stretch * 22;
+              const lx = px - Math.cos(moveAngle) * lobeOffset + Math.sin(tSec * 1.9) * 12;
+              const ly = py - Math.sin(moveAngle) * lobeOffset + Math.cos(tSec * 1.7) * 12;
+              maskCtx.globalAlpha = Math.min(1, revealAlpha * 0.92);
+              traceLiquidBlob(maskCtx, lx, ly, baseR * 0.66, tSec * 1.15, stretch * 0.7, moveAngle, 2.4);
+              maskCtx.fill();
+              maskCtx.restore();
+            }
+
+            // Trailing liquid droplets merging organically into the wake
+            for (const d of trail) {
+              const rad = d.r * Math.pow(d.life, 0.65);
+              if (rad < 4) continue;
+              const g = maskCtx.createRadialGradient(d.x, d.y, rad * 0.25, d.x, d.y, rad);
+              g.addColorStop(0, `rgba(255, 255, 255, ${(d.life * 0.95).toFixed(3)})`);
+              g.addColorStop(0.7, `rgba(255, 255, 255, ${(d.life * 0.65).toFixed(3)})`);
+              g.addColorStop(1, "rgba(255, 255, 255, 0)");
+              maskCtx.fillStyle = g;
+              maskCtx.beginPath();
+              maskCtx.arc(d.x, d.y, rad, 0, Math.PI * 2);
+              maskCtx.fill();
+            }
+
+            // Step 2: Draw Milky Way galaxy clipped strictly inside the liquid silhouette
+            ctx.save();
+            ctx.globalCompositeOperation = "source-over";
+            ctx.drawImage(maskCanvas, 0, 0, width, height);
+
+            ctx.globalCompositeOperation = "source-in";
+            const parallaxX = (curX - 0.5) * -32;
+            const parallaxY = (curY - 0.5) * -22;
+            drawMilkyWayScene(tSec, parallaxX, parallaxY);
+            ctx.restore();
+
+            // Step 3: Subtle off-white liquid surface-tension sheen along the fluid rim
+            if (revealAlpha > 0.04) {
+              ctx.save();
+              ctx.globalCompositeOperation = "source-over";
+              traceLiquidBlob(ctx, px, py, baseR, tSec, stretch, moveAngle, 0.3);
+              ctx.strokeStyle = `rgba(250, 249, 246, ${(revealAlpha * 0.24).toFixed(3)})`;
+              ctx.lineWidth = 1.4;
+              ctx.stroke();
+              ctx.restore();
+            }
+          }
+
+          requestAnimationFrame(renderLiquidMilkyWay);
         }
-        requestAnimationFrame(renderGalaxy);
+        requestAnimationFrame(renderLiquidMilkyWay);
       }
 
-      /* ---------- 1. OPEN-RING CYLINDRICAL 3D 10-FLOWER CAROUSEL ---------- */
+      /* ---------- 1. SMOOTH SCROLLING, PROGRESS BAR & PAGE-TO-PAGE REVEALS ---------- */
+      const scrollProgress = document.getElementById("scrollProgress");
+      const heroImageEl = document.getElementById("heroImage");
+      const heroCopyEl = document.getElementById("heroCopy");
+      const topbar = document.getElementById("topbar");
+
+      function updateScrollEffects() {
+        const scrollY = window.scrollY;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+
+        if (scrollProgress) {
+          scrollProgress.style.transform = `scaleX(${Math.min(1, Math.max(0, scrollY / maxScroll)).toFixed(4)})`;
+        }
+        if (topbar) {
+          topbar.classList.toggle("is-scrolled", scrollY > 40);
+        }
+
+        // Subtle cinematic hero parallax drift as user scrolls toward the next page
+        if (!reducedMotion && heroSection && scrollY < heroSection.offsetHeight * 1.15) {
+          const ratio = scrollY / Math.max(1, heroSection.offsetHeight);
+          if (heroImageEl) {
+            heroImageEl.style.transform = `translate3d(0, ${(scrollY * 0.22).toFixed(1)}px, 0) scale(${(1 + ratio * 0.08).toFixed(4)})`;
+          }
+          if (heroCopyEl) {
+            heroCopyEl.style.transform = `translate3d(0, calc(-45% + ${(scrollY * 0.16).toFixed(1)}px), 0)`;
+            heroCopyEl.style.opacity = String(Math.max(0, 1 - ratio * 1.35).toFixed(3));
+          }
+        }
+      }
+
+      window.addEventListener("scroll", updateScrollEffects, { passive: true });
+      updateScrollEffects();
+
+      // Eased smooth page-to-page anchor scrolling
+      let activeSmoothCancel = null;
+      function smoothScrollToY(targetY, duration = 920) {
+        if (reducedMotion) {
+          window.scrollTo(0, targetY);
+          return;
+        }
+        if (activeSmoothCancel) activeSmoothCancel();
+
+        const startY = window.scrollY;
+        const delta = targetY - startY;
+        const startTime = performance.now();
+        let cancelled = false;
+
+        activeSmoothCancel = () => { cancelled = true; };
+
+        function easeInOutQuart(x) {
+          return x < 0.5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2;
+        }
+
+        function step(now) {
+          if (cancelled) return;
+          const t = Math.min(1, (now - startTime) / duration);
+          window.scrollTo(0, startY + delta * easeInOutQuart(t));
+          if (t < 1) {
+            requestAnimationFrame(step);
+          } else {
+            activeSmoothCancel = null;
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const href = link.getAttribute("href");
+          if (!href || href === "#") return;
+          const targetEl = document.querySelector(href);
+          if (!targetEl) return;
+          e.preventDefault();
+          const offset = href === "#home" ? 0 : 72;
+          const targetY = Math.max(0, targetEl.getBoundingClientRect().top + window.scrollY - offset);
+          smoothScrollToY(targetY, 950);
+        });
+      });
+
+      // Gentle desktop wheel-scroll momentum smoothing (non-intrusive, syncs cleanly with scrollbar & touch)
+      if (!reducedMotion && window.matchMedia("(pointer: fine)").matches) {
+        let smoothY = window.scrollY;
+        let wheelTargetY = window.scrollY;
+        let wheelAnimating = false;
+
+        function runWheelSmooth() {
+          const diff = wheelTargetY - smoothY;
+          if (Math.abs(diff) < 0.45) {
+            smoothY = wheelTargetY;
+            window.scrollTo(0, smoothY);
+            wheelAnimating = false;
+            return;
+          }
+          smoothY += diff * 0.115;
+          window.scrollTo(0, smoothY);
+          requestAnimationFrame(runWheelSmooth);
+        }
+
+        window.addEventListener("wheel", (e) => {
+          if (e.ctrlKey || e.defaultPrevented) return;
+          if (modal && !modal.hidden) return;
+          if (e.target && e.target.closest(".fc-modal-card")) return;
+
+          // Cancel any anchor tween so wheel takes control immediately
+          if (activeSmoothCancel) {
+            activeSmoothCancel();
+            activeSmoothCancel = null;
+          }
+
+          e.preventDefault();
+          if (!wheelAnimating) {
+            smoothY = window.scrollY;
+            wheelTargetY = window.scrollY;
+          }
+
+          const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+          const stepPx = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
+          wheelTargetY = Math.max(0, Math.min(maxScroll, wheelTargetY + stepPx));
+
+          if (!wheelAnimating) {
+            wheelAnimating = true;
+            requestAnimationFrame(runWheelSmooth);
+          }
+        }, { passive: false });
+
+        // Keep synced if user drags scrollbar or presses keys
+        window.addEventListener("scroll", () => {
+          if (!wheelAnimating) {
+            smoothY = window.scrollY;
+            wheelTargetY = window.scrollY;
+          }
+        }, { passive: true });
+      }
+
+      // Section-to-section staggered scroll reveal animations
+      const revealEls = document.querySelectorAll(".reveal-el");
+      if (!reducedMotion && "IntersectionObserver" in window && revealEls.length > 0) {
+        document.documentElement.classList.add("js-scroll-ready");
+
+        const revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, {
+          threshold: 0.12,
+          rootMargin: "0px 0px -54px 0px"
+        });
+
+        revealEls.forEach((el) => revealObserver.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+      }
+
+      /* ---------- 2. OPEN-RING CYLINDRICAL 3D 10-FLOWER CAROUSEL ---------- */
       const FLOWERS = [
         {
           name: "Garden Rose",
@@ -614,7 +928,6 @@
       const nextBtn = document.getElementById("fcNext");
       const activeNameEl = document.getElementById("fcActiveName");
 
-      const modal = document.getElementById("fcModal");
       const modalClose = document.getElementById("fcModalClose");
       const modalImg = document.getElementById("fcModalImg");
       const modalIndex = document.getElementById("fcModalIndex");
@@ -795,7 +1108,7 @@
         requestAnimationFrame(animateCarousel);
       }
 
-      /* ---------- 2. MAGNETIC UPLOAD BUTTON (#choosePhoto) ---------- */
+      /* ---------- 3. MAGNETIC UPLOAD BUTTON (#choosePhoto) ---------- */
       const chooseBtn = document.getElementById("choosePhoto");
       const dropZone = document.getElementById("dropZone");
       const magneticInner = chooseBtn ? chooseBtn.querySelector(".magnetic-inner") : null;
@@ -874,18 +1187,10 @@
         requestAnimationFrame(animateMagnet);
       }
 
-      /* ---------- 3. DARK THEME RELIABILITY & SCROLL-AWARE TOPBAR ---------- */
-      const topbar = document.getElementById("topbar");
+      /* ---------- 4. DARK THEME RELIABILITY ---------- */
       const inkLayer = document.querySelector(".ink-transition");
       const themeMeta = document.querySelector('meta[name="theme-color"]');
       const themeBtn = document.getElementById("themeToggle");
-
-      function updateTopbarScroll() {
-        if (!topbar) return;
-        topbar.classList.toggle("is-scrolled", window.scrollY > 40);
-      }
-      window.addEventListener("scroll", updateTopbarScroll, { passive: true });
-      updateTopbarScroll();
 
       function isDarkActive() {
         return (
