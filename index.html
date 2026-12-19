@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f1e6">
+  <meta name="theme-color" content="#f5f4f0">
   <meta name="description" content="Discover the flowers around you with AI-powered botanical identification.">
   <title>flowers — a little closer to nature</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,7 +47,7 @@
         <div class="hero-image" role="img" aria-label="Softly lit botanical flower photograph"></div>
         <div class="hero-shade"></div>
 
-        <!-- Interactive Galaxy Hover Reveal Layer -->
+        <!-- Interactive Monochrome Galaxy Hover Reveal Layer -->
         <canvas class="hero-galaxy-canvas" id="heroGalaxyCanvas" aria-hidden="true"></canvas>
 
         <div class="hero-frame" aria-hidden="true"></div>
@@ -109,7 +109,7 @@
         <div class="upload-card" id="dropZone">
           <input type="file" id="flowerInput" accept="image/jpeg,image/png" hidden>
 
-          <!-- Ambient Aurora Backdrop & Floating Minimal Corner Accents -->
+          <!-- Studio Monochrome Halo & Minimal Floating Corner Accents -->
           <div class="upload-aurora" aria-hidden="true"></div>
           <div class="fc-deco fc-deco-tl" aria-hidden="true">
             <svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
@@ -269,12 +269,12 @@
   <!-- Preserved original application script -->
   <script src="app.js"></script>
 
-  <!-- UI Enhancement Script: Galaxy Hover Reveal + 3D Carousel + Modal + Magnetic Button + Dark Theme Sync -->
+  <!-- UI Enhancement Script: Monochrome Galaxy Hover + 3D Carousel + Modal + Magnetic Button + Dark Theme Sync -->
   <script>
     (() => {
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      /* ---------- 0. HERO GALAXY HOVER REVEAL ---------- */
+      /* ---------- 0. MONOCHROME HERO GALAXY HOVER REVEAL ---------- */
       const heroSection = document.getElementById("home");
       const galaxyCanvas = document.getElementById("heroGalaxyCanvas");
 
@@ -292,12 +292,12 @@
         let curY = 0.5;
         let revealAlpha = 0;
 
-        // Sand, Terracotta, Cobalt & Starlight hues
+        // Pure Off-White & Silver-Gray starlight tones
         const STAR_COLORS = [
-          [238, 224, 198], // Sand
-          [236, 132, 96],  // Terracotta
-          [130, 174, 255], // Cobalt
-          [255, 252, 245]  // Pure starlight
+          [250, 249, 246], // Crisp Off-White
+          [236, 235, 230], // Soft Off-White
+          [190, 190, 186], // Silver Gray
+          [145, 145, 142]  // Mid Gray
         ];
 
         function seedGalaxy() {
@@ -318,10 +318,10 @@
           });
 
           nebulae = [
-            { rx: 0.28, ry: 0.36, rad: 0.38, col: "rgba(54, 108, 226, 0.44)" },  // Cobalt nebula
-            { rx: 0.68, ry: 0.44, rad: 0.36, col: "rgba(218, 102, 64, 0.34)" },  // Terracotta dust
-            { rx: 0.50, ry: 0.64, rad: 0.42, col: "rgba(232, 212, 176, 0.24)" }, // Sand glow
-            { rx: 0.80, ry: 0.24, rad: 0.30, col: "rgba(92, 138, 242, 0.32)" }   // Outer cobalt
+            { rx: 0.28, ry: 0.36, rad: 0.38, col: "rgba(210, 210, 206, 0.22)" },
+            { rx: 0.68, ry: 0.44, rad: 0.36, col: "rgba(155, 155, 150, 0.24)" },
+            { rx: 0.50, ry: 0.64, rad: 0.42, col: "rgba(244, 243, 238, 0.16)" },
+            { rx: 0.80, ry: 0.24, rad: 0.30, col: "rgba(125, 125, 122, 0.22)" }
           ];
         }
 
@@ -376,15 +376,15 @@
           if (revealAlpha > 0.008) {
             ctx.clearRect(0, 0, width, height);
 
-            // Deep cosmic backdrop inside the spotlight
+            // Deep obsidian cosmic backdrop inside spotlight
             const spaceGrad = ctx.createRadialGradient(px, py, 12, px, py, 320);
-            spaceGrad.addColorStop(0, "rgba(10, 18, 42, 0.90)");
-            spaceGrad.addColorStop(0.55, "rgba(14, 22, 46, 0.78)");
-            spaceGrad.addColorStop(1, "rgba(10, 16, 30, 0)");
+            spaceGrad.addColorStop(0, "rgba(8, 8, 8, 0.92)");
+            spaceGrad.addColorStop(0.55, "rgba(16, 16, 16, 0.80)");
+            spaceGrad.addColorStop(1, "rgba(10, 10, 10, 0)");
             ctx.fillStyle = spaceGrad;
             ctx.fillRect(0, 0, width, height);
 
-            // Drifting Cobalt / Terracotta / Sand Nebula Clouds
+            // Drifting silver-gray & off-white nebula clouds
             const shiftX = (curX - 0.5) * -36;
             const shiftY = (curY - 0.5) * -28;
             for (const n of nebulae) {
@@ -400,17 +400,17 @@
               ctx.fill();
             }
 
-            // Soft cursor nebula halo
+            // Soft cursor mist halo
             const cursorGlow = ctx.createRadialGradient(px, py, 0, px, py, 195);
-            cursorGlow.addColorStop(0, "rgba(130, 174, 255, 0.26)");
-            cursorGlow.addColorStop(0.45, "rgba(232, 130, 94, 0.16)");
+            cursorGlow.addColorStop(0, "rgba(244, 243, 238, 0.22)");
+            cursorGlow.addColorStop(0.45, "rgba(160, 160, 156, 0.12)");
             cursorGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
             ctx.fillStyle = cursorGlow;
             ctx.beginPath();
             ctx.arc(px, py, 195, 0, Math.PI * 2);
             ctx.fill();
 
-            // Nearby stars & delicate constellation threads
+            // Nearby stars & delicate off-white constellation threads
             const nearStars = [];
             for (const s of stars) {
               if (!reducedMotion) {
@@ -441,7 +441,6 @@
               ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
               ctx.fill();
 
-              // Crisp 4-point sparkle on brighter stars
               if (s.r > 1.55 && alpha > 0.35) {
                 ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${(alpha * 0.55).toFixed(3)})`;
                 ctx.lineWidth = 0.7;
@@ -455,14 +454,13 @@
               }
             }
 
-            // Subtle constellation lines between bright stars near pointer
             ctx.lineWidth = 0.65;
             for (let i = 0; i < nearStars.length; i++) {
               for (let j = i + 1; j < nearStars.length; j++) {
                 const d = Math.hypot(nearStars[i].x - nearStars[j].x, nearStars[i].y - nearStars[j].y);
                 if (d < 88) {
                   const lineAlpha = (1 - d / 88) * 0.28 * revealAlpha;
-                  ctx.strokeStyle = `rgba(232, 215, 186, ${lineAlpha.toFixed(3)})`;
+                  ctx.strokeStyle = `rgba(244, 243, 238, ${lineAlpha.toFixed(3)})`;
                   ctx.beginPath();
                   ctx.moveTo(nearStars[i].x, nearStars[i].y);
                   ctx.lineTo(nearStars[j].x, nearStars[j].y);
@@ -488,7 +486,6 @@
           origin: "Asia & Europe",
           season: "Spring – Autumn",
           symbol: "Devotion & Grace",
-          accent: "#c85a38",
           image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=750&q=84",
           description: "Prized for layered spiral petals and rich fragrance, roses span over 300 species and thousands of cultivars adapted to temperate gardens worldwide.",
           note: "Field note: Rose hips formed after blooming are packed with vitamin C and feed overwintering birds."
@@ -500,7 +497,6 @@
           origin: "North America",
           season: "Mid – Late Summer",
           symbol: "Warmth & Vitality",
-          accent: "#d99d3b",
           image: "https://images.unsplash.com/photo-1470509037663-253afd7f0f51?auto=format&fit=crop&w=750&q=84",
           description: "A towering composite bloom whose golden head actually houses up to 2,000 tiny individual florets arranged in mathematical Fibonacci spirals.",
           note: "Field note: Young buds track the sun from east to west each day—a motion called heliotropism."
@@ -512,7 +508,6 @@
           origin: "Central Asia & Turkey",
           season: "Early – Late Spring",
           symbol: "Renewal & Elegance",
-          accent: "#d15f77",
           image: "https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=750&q=84",
           description: "Known for cup-shaped, velvety tepals in nearly every hue except pure blue, tulips emerge from bulbs that rely on winter chill to trigger flowering.",
           note: "Field note: Cut tulip stems continue growing and bending toward light even after being placed in a vase."
@@ -524,7 +519,6 @@
           origin: "Mediterranean Basin",
           season: "Early – Late Summer",
           symbol: "Serenity & Clarity",
-          accent: "#4e67b8",
           image: "https://images.unsplash.com/photo-1499002238440-d264edd596ec?auto=format&fit=crop&w=750&q=84",
           description: "An aromatic evergreen subshrub producing slender spires of violet-blue flowers rich in essential oils that attract honeybees and bumblebees.",
           note: "Field note: Crushing a single flower calyx releases linalool, prized in botany and aromatherapy alike."
@@ -536,7 +530,6 @@
           origin: "East Asia",
           season: "Early Spring",
           symbol: "Fleeting Beauty",
-          accent: "#dfa0ae",
           image: "https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=750&q=84",
           description: "Delicate five-petaled blush clusters that blanket ornamental cherry trees before the leaves emerge, blooming briefly for one to two weeks.",
           note: "Field note: Notice the small cleft notch at the tip of each petal—the signature mark of true sakura."
@@ -548,7 +541,6 @@
           origin: "Western North America",
           season: "Spring – Summer",
           symbol: "Golden Calm",
-          accent: "#d66832",
           image: "https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&fit=crop&w=750&q=84",
           description: "Silky, flame-orange blooms rising above finely divided blue-green foliage. Thrives in sun-drenched meadows and arid coastal slopes.",
           note: "Field note: Its petals fold tightly shut at dusk and on overcast days to shield pollen from moisture."
@@ -560,7 +552,6 @@
           origin: "Central & Eastern Asia",
           season: "Late Spring",
           symbol: "Abundance & Honor",
-          accent: "#cc7488",
           image: "https://images.unsplash.com/photo-1468327768560-75b778cbb551?auto=format&fit=crop&w=750&q=84",
           description: "Lush, cloud-like double blooms with sweet citrus-rose fragrance. Long-lived herbaceous perennials that can flourish in the same spot for decades.",
           note: "Field note: Ants often visit unopened peony buds for their sweet nectar while guarding them from pests."
@@ -572,7 +563,6 @@
           origin: "Western & Central Europe",
           season: "Spring – Autumn",
           symbol: "Innocence & Dawn",
-          accent: "#88a164",
           image: "https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=750&q=84",
           description: "Cheerful star-like flower heads combining crisp white ray florets with a sunlit yellow central disc, carpeting lawns and wildflower meadows.",
           note: "Field note: Its name comes from the Old English 'day’s eye', as the petals open each morning with sunrise."
@@ -584,7 +574,6 @@
           origin: "Mexico & Southwest US",
           season: "Summer – Autumn",
           symbol: "Harmony & Order",
-          accent: "#c46292",
           image: "https://images.unsplash.com/photo-1444930694458-01babf71870c?auto=format&fit=crop&w=750&q=84",
           description: "Airy, saucer-shaped blooms hovering on slender stems above feathery fern-like foliage, swaying effortlessly in the lightest garden breeze.",
           note: "Field note: Named from the Greek 'kosmos' for the neat, balanced symmetry of its eight broad petals."
@@ -596,7 +585,6 @@
           origin: "Japan",
           season: "Summer – Autumn",
           symbol: "Gratitude & Depth",
-          accent: "#3c68b8",
           image: "https://images.unsplash.com/photo-1457089328109-e5d9bd499191?auto=format&fit=crop&w=750&q=84",
           description: "Voluminous globes of star-like sepals whose color naturally shifts like litmus paper—from vivid cobalt blue to rosy pink—based on soil pH.",
           note: "Field note: Acidic soil yields blue blooms by unlocking aluminum, while alkaline soil shifts petals pink."
@@ -607,15 +595,15 @@
         const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 450">
           <defs>
             <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="${flower.accent}"/>
-              <stop offset="100%" stop-color="#172c54"/>
+              <stop offset="0%" stop-color="#363634"/>
+              <stop offset="100%" stop-color="#111111"/>
             </linearGradient>
           </defs>
           <rect width="320" height="450" fill="url(#g)"/>
-          <circle cx="160" cy="185" r="76" fill="none" stroke="rgba(232,215,186,0.38)" stroke-width="1.5"/>
-          <text x="160" y="200" text-anchor="middle" fill="#e8d7ba" font-size="48" font-family="Georgia,serif">✳</text>
-          <text x="160" y="312" text-anchor="middle" fill="#fffdf7" font-size="22" font-family="Georgia,serif">${flower.name}</text>
-          <text x="160" y="340" text-anchor="middle" fill="rgba(232,215,186,0.8)" font-size="13" font-style="italic" font-family="Georgia,serif">${flower.latin}</text>
+          <circle cx="160" cy="185" r="76" fill="none" stroke="rgba(244,243,238,0.32)" stroke-width="1.5"/>
+          <text x="160" y="200" text-anchor="middle" fill="#f4f3ee" font-size="48" font-family="Georgia,serif">✳</text>
+          <text x="160" y="312" text-anchor="middle" fill="#faf9f6" font-size="22" font-family="Georgia,serif">${flower.name}</text>
+          <text x="160" y="340" text-anchor="middle" fill="rgba(200,200,196,0.8)" font-size="13" font-style="italic" font-family="Georgia,serif">${flower.latin}</text>
         </svg>`;
         return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
       }
@@ -915,7 +903,7 @@
         const dark = isDarkActive();
         document.documentElement.classList.toggle("dark-mode", dark);
         if (themeMeta) {
-          themeMeta.setAttribute("content", dark ? "#0f1726" : "#f5f1e6");
+          themeMeta.setAttribute("content", dark ? "#0b0b0b" : "#f5f4f0");
         }
         if (themeBtn) {
           themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
@@ -923,7 +911,7 @@
         }
 
         if (triggerRipple && inkLayer && dark !== lastDarkState) {
-          inkLayer.style.background = dark ? "#0f1726" : "#f5f1e6";
+          inkLayer.style.background = dark ? "#0b0b0b" : "#f5f4f0";
           inkLayer.classList.remove("ink-pulse");
           void inkLayer.offsetWidth;
           inkLayer.classList.add("ink-pulse");
